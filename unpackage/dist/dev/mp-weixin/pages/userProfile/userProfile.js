@@ -19,12 +19,38 @@ const _sfc_main = {
       publishedProjects: []
     };
   },
+  computed: {
+    displayName() {
+      const n = (this.userInfo.name || "").trim();
+      return n || "用户";
+    },
+    profileStats() {
+      const list = this.publishedProjects;
+      let recruiting = 0;
+      let views = 0;
+      for (let i = 0; i < list.length; i++) {
+        const p = list[i] || {};
+        if (Number(p.status) === 2)
+          recruiting += 1;
+        views += Number(p.viewCount) || 0;
+      }
+      return {
+        total: list.length,
+        recruiting,
+        views
+      };
+    }
+  },
   onLoad(options) {
     this.userId = String((options == null ? void 0 : options.userId) || "");
+    const rawName = (options == null ? void 0 : options.userName) ? decodeURIComponent(options.userName) : "";
+    const rawAvatar = (options == null ? void 0 : options.avatar) ? decodeURIComponent(options.avatar) : "";
     this.userInfo = {
-      name: (options == null ? void 0 : options.userName) ? decodeURIComponent(options.userName) : "",
-      avatarUrl: (options == null ? void 0 : options.avatar) ? decodeURIComponent(options.avatar) : ""
+      name: rawName,
+      avatarUrl: rawAvatar
     };
+    const title = rawName.trim() ? `${rawName.trim()}的主页` : "用户主页";
+    common_vendor.index.setNavigationBarTitle({ title });
     this.fetchPublishedProjects();
   },
   methods: {
@@ -33,13 +59,28 @@ const _sfc_main = {
       const n = Number(status);
       return m[n] || "招募中";
     },
-    statusClass(status) {
+    statusTone(status) {
       const n = Number(status);
       if (n === 3 || n === 4)
-        return "ended";
+        return "muted";
       if (n === 0)
         return "draft";
-      return "recruiting";
+      if (n === 2)
+        return "hot";
+      return "blue";
+    },
+    formatRelease(iso) {
+      if (iso == null || iso === "")
+        return "";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) {
+        const s = String(iso);
+        return s.length >= 10 ? s.slice(0, 10) : s;
+      }
+      const y = d.getFullYear();
+      const m = `${d.getMonth() + 1}`.padStart(2, "0");
+      const day = `${d.getDate()}`.padStart(2, "0");
+      return `${y}-${m}-${day}`;
     },
     async fetchPublishedProjects() {
       var _a;
@@ -53,7 +94,7 @@ const _sfc_main = {
         const raw = Array.isArray(res == null ? void 0 : res.data) ? res.data : Array.isArray((_a = res == null ? void 0 : res.data) == null ? void 0 : _a.list) ? res.data.list : [];
         this.publishedProjects = raw;
       } catch (e) {
-        common_vendor.index.__f__("error", "at pages/userProfile/userProfile.vue:86", "获取用户发布项目失败", e);
+        common_vendor.index.__f__("error", "at pages/userProfile/userProfile.vue:176", "获取用户发布项目失败", e);
         common_vendor.index.showToast({ title: "加载失败", icon: "none" });
       } finally {
         this.loading = false;
@@ -77,31 +118,49 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   return common_vendor.e({
     a: common_vendor.p({
       src: $data.userInfo.avatarUrl,
-      size: "64"
+      size: 88
     }),
-    b: common_vendor.t($data.userInfo.name || "用户"),
-    c: common_vendor.t($data.userId || "未知"),
-    d: $data.loading
+    b: common_vendor.t($options.displayName),
+    c: $options.profileStats.recruiting > 0
+  }, $options.profileStats.recruiting > 0 ? {} : {}, {
+    d: common_vendor.t($options.profileStats.total),
+    e: common_vendor.t($options.profileStats.recruiting),
+    f: common_vendor.t($options.profileStats.views),
+    g: !$data.loading
+  }, !$data.loading ? {
+    h: common_vendor.t($data.publishedProjects.length)
+  } : {}, {
+    i: $data.loading
   }, $data.loading ? {
-    e: common_vendor.p({
+    j: common_vendor.p({
       show: "true",
-      text: "加载中..."
+      text: "加载项目…"
     })
-  } : common_vendor.e({
-    f: $data.publishedProjects.length === 0
-  }, $data.publishedProjects.length === 0 ? {} : {}, {
-    g: common_vendor.f($data.publishedProjects, (item, index, i0) => {
-      return {
+  } : $data.publishedProjects.length === 0 ? {} : {
+    l: common_vendor.f($data.publishedProjects, (item, index, i0) => {
+      return common_vendor.e({
         a: common_vendor.t(item.name),
-        b: common_vendor.t(item.projectIntro || `浏览 ${item.viewCount || 0} · 申请 ${item.applyCount || 0}`),
-        c: common_vendor.t(item.belongTrack || "未分类"),
-        d: common_vendor.t($options.statusText(item.status)),
-        e: common_vendor.n($options.statusClass(item.status)),
-        f: item.projectId || index,
-        g: common_vendor.o(($event) => $options.goProjectDetail(item), item.projectId || index)
-      };
+        b: common_vendor.t(item.belongTrack || "未分类"),
+        c: common_vendor.t($options.statusText(item.status)),
+        d: common_vendor.n("chip-" + $options.statusTone(item.status)),
+        e: common_vendor.t(item.viewCount ?? 0),
+        f: common_vendor.t(item.applyCount ?? 0),
+        g: item.totalRoles != null && Number(item.totalRoles) > 0
+      }, item.totalRoles != null && Number(item.totalRoles) > 0 ? {
+        h: common_vendor.t(item.filledRoles ?? 0),
+        i: common_vendor.t(item.totalRoles)
+      } : {}, {
+        j: $options.formatRelease(item.releaseTime)
+      }, $options.formatRelease(item.releaseTime) ? {
+        k: common_vendor.t($options.formatRelease(item.releaseTime))
+      } : {}, {
+        l: item.projectId || index,
+        m: common_vendor.o(($event) => $options.goProjectDetail(item), item.projectId || index)
+      });
     })
-  }));
+  }, {
+    k: $data.publishedProjects.length === 0
+  });
 }
 const MiniProgramPage = /* @__PURE__ */ common_vendor._export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-badd6e76"]]);
 wx.createPage(MiniProgramPage);

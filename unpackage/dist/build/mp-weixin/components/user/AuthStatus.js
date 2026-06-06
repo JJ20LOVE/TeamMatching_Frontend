@@ -1,0 +1,1 @@
+"use strict";const e=require("../../common/vendor.js"),t={name:"AuthStatus"};const n=e._export_sfc(t,[["render",function(t,n,o,r,c,s){return{a:e.o((e=>t.$emit("tap")),"e4")}}]]);wx.createComponent(n);

@@ -284,6 +284,67 @@ function getMyTeams() {
     });
   });
 }
+function getMyAppliedProjects() {
+  return getMyTeams();
+}
+function getChatSessions(params) {
+  return new Promise((resolve) => {
+    resolve({
+      code: 200,
+      message: "success",
+      data: [
+        {
+          sessionId: 501,
+          targetUser: { userId: 10011, nickname: "陈同学", avatar: "" },
+          lastMessage: "邀请你加入「第十届互联网+创新大赛」担任前端开发",
+          lastMsgTime: "2026-04-13T10:10:00",
+          unreadCount: 1,
+          projectId: 1,
+          projectName: "第十届互联网+创新大赛",
+          recruitStatus: "communicating"
+        },
+        {
+          sessionId: 502,
+          targetUser: { userId: 10012, nickname: "赵同学", avatar: "" },
+          lastMessage: "希望与您交换联系方式，继续沟通项目细节",
+          lastMsgTime: "2026-04-12T16:40:00",
+          unreadCount: 0,
+          projectId: 1,
+          projectName: "第十届互联网+创新大赛",
+          recruitStatus: "communicating"
+        },
+        {
+          sessionId: 503,
+          targetUser: { userId: 10013, nickname: "周队长", avatar: "" },
+          lastMessage: "已收到你的申请，稍后沟通",
+          lastMsgTime: "2026-04-12T09:00:00",
+          unreadCount: 0,
+          projectId: 2,
+          projectName: "大创项目-校园二手交易平台",
+          recruitStatus: "communicating"
+        }
+      ]
+    });
+  });
+}
+function requestContactExchange(params) {
+  return new Promise((resolve, reject) => {
+    const sessionId = Number(params == null ? void 0 : params.sessionId);
+    const receiverId = Number(params == null ? void 0 : params.receiverId);
+    if (!Number.isFinite(sessionId) || !Number.isFinite(receiverId)) {
+      reject({ code: 400, message: "参数不完整" });
+      return;
+    }
+    resolve({
+      code: 200,
+      message: "success",
+      data: {
+        exchangeId: Date.now(),
+        message: "请求已发送，等待对方确认"
+      }
+    });
+  });
+}
 function getProjectDetail(projectId) {
   let item = projectMockList.find((x) => x.projectId == projectId);
   return new Promise((resolve) => {
@@ -358,6 +419,133 @@ function getMyTalentCard() {
     });
   });
 }
+function getTalentList(params) {
+  return new Promise((resolve) => {
+    resolve({
+      code: 200,
+      message: "success",
+      data: [
+        { cardId: 1, displayName: "李同学", avatar: "", major: "计算机", grade: "大二", skillTags: "前端,Vue", targetDirection: "互联网+", expectedCompetition: "" },
+        { cardId: 2, displayName: "张同学", avatar: "", major: "软工", grade: "大三", skillTags: "后端,Java", targetDirection: "大创", expectedCompetition: "" },
+        { cardId: 3, displayName: "王同学", avatar: "", major: "数媒", grade: "大四", skillTags: "产品,设计", targetDirection: "", expectedCompetition: "" }
+      ]
+    });
+  });
+}
+function getTalentCardDetail(cardId) {
+  return new Promise((resolve) => {
+    resolve({
+      code: 200,
+      message: "success",
+      data: {
+        cardId: Number(cardId),
+        userId: 100 + Number(cardId),
+        displayName: "用户" + cardId,
+        avatar: "",
+        major: "计算机科学与技术",
+        grade: "大三",
+        cardTitle: "寻找志同道合的队友",
+        skillTags: "前端,Vue,React",
+        targetDirection: "互联网+大赛",
+        expectedCompetition: "互联网+",
+        lastVisibleTime: (/* @__PURE__ */ new Date()).toISOString()
+      }
+    });
+  });
+}
+function inviteTalent(params) {
+  return new Promise((resolve) => {
+    resolve({ code: 200, message: "success", data: { inviteId: Date.now() } });
+  });
+}
+function upsertTalentCard(params) {
+  return new Promise((resolve) => {
+    resolve({
+      code: 200,
+      message: "success",
+      data: {
+        cardId: 601,
+        message: "保存成功"
+      }
+    });
+  });
+}
+function globalSearch(params) {
+  const keyword = ((params == null ? void 0 : params.keyword) || "").toLowerCase();
+  const type = (params == null ? void 0 : params.type) || "";
+  return new Promise((resolve) => {
+    const result = {
+      code: 200,
+      message: "success",
+      data: {
+        projects: [],
+        talents: [],
+        posts: [],
+        users: [],
+        total: 0
+      }
+    };
+    if (!type || type === "project") {
+      const matchedProjects = projectMockList.filter(
+        (p) => {
+          var _a, _b;
+          return p.name.toLowerCase().includes(keyword) || ((_a = p.projectIntro) == null ? void 0 : _a.toLowerCase().includes(keyword)) || ((_b = p.tags) == null ? void 0 : _b.toLowerCase().includes(keyword));
+        }
+      );
+      result.data.projects = matchedProjects.map((p) => ({
+        projectId: p.projectId,
+        name: p.name,
+        belongTrack: p.belongTrack,
+        projectIntro: p.projectIntro,
+        tags: p.tags,
+        status: p.status,
+        releaseTime: p.releaseTime
+      }));
+    }
+    if (!type || type === "talent") {
+      const talentList = [
+        { cardId: 1, displayName: "李同学", major: "计算机", grade: "大二", skillTags: "前端,Vue,React", targetDirection: "互联网+", expectedCompetition: "大创" },
+        { cardId: 2, displayName: "张同学", major: "软工", grade: "大三", skillTags: "后端,Java,Spring", targetDirection: "挑战杯", expectedCompetition: "挑战杯" },
+        { cardId: 3, displayName: "王同学", major: "数媒", grade: "大四", skillTags: "产品,设计,Figma", targetDirection: "互联网+", expectedCompetition: "互联网+" },
+        { cardId: 4, displayName: "赵同学", major: "AI", grade: "研一", skillTags: "AI,Python,深度学习", targetDirection: "大创", expectedCompetition: "大创" },
+        { cardId: 5, displayName: "陈同学", major: "计科", grade: "大二", skillTags: "前端,微信小程序", targetDirection: "挑战杯", expectedCompetition: "挑战杯" }
+      ];
+      result.data.talents = talentList.filter(
+        (t) => {
+          var _a, _b, _c;
+          return t.displayName.toLowerCase().includes(keyword) || ((_a = t.skillTags) == null ? void 0 : _a.toLowerCase().includes(keyword)) || ((_b = t.targetDirection) == null ? void 0 : _b.toLowerCase().includes(keyword)) || ((_c = t.major) == null ? void 0 : _c.toLowerCase().includes(keyword));
+        }
+      );
+    }
+    if (!type || type === "post") {
+      const postList = [
+        { postId: 1, title: "寻找大创队友", content: "我是计算机专业大三学生，寻找大创队友", authorName: "李同学", createTime: "2026-04-20" },
+        { postId: 2, title: "互联网+组队", content: "有想参加互联网+比赛的吗？", authorName: "张同学", createTime: "2026-04-19" }
+      ];
+      result.data.posts = postList.filter(
+        (p) => {
+          var _a;
+          return p.title.toLowerCase().includes(keyword) || ((_a = p.content) == null ? void 0 : _a.toLowerCase().includes(keyword));
+        }
+      );
+    }
+    if (!type || type === "user") {
+      const userList = [
+        { userId: 1001, nickname: "李同学", avatar: "", major: "计算机" },
+        { userId: 1002, nickname: "张同学", avatar: "", major: "软工" },
+        { userId: 1003, nickname: "王同学", avatar: "", major: "数媒" }
+      ];
+      result.data.users = userList.filter(
+        (u) => {
+          var _a;
+          return u.nickname.toLowerCase().includes(keyword) || ((_a = u.major) == null ? void 0 : _a.toLowerCase().includes(keyword));
+        }
+      );
+    }
+    result.data.total = result.data.projects.length + result.data.talents.length + result.data.posts.length + result.data.users.length;
+    resolve(result);
+  });
+}
 const mockApi = {
   login,
   register,
@@ -374,10 +562,18 @@ const mockApi = {
   getMyPublishedProjects,
   getUserPublishedProjects,
   getMyTeams,
+  getMyAppliedProjects,
+  getChatSessions,
+  requestContactExchange,
   getProjectDetail,
   updateProject,
   applyProject,
   getMyTalentCard,
+  getTalentList,
+  getTalentCardDetail,
+  inviteTalent,
+  upsertTalentCard,
+  globalSearch,
   projectMockList
 };
 exports.mockApi = mockApi;

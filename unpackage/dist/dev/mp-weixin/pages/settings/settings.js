@@ -57,12 +57,12 @@ const _sfc_main = {
 };
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   return {
-    a: common_vendor.o((...args) => $options.handleModifyPwd && $options.handleModifyPwd(...args)),
-    b: common_vendor.o((...args) => $options.handleCampusAuth && $options.handleCampusAuth(...args)),
+    a: common_vendor.o((...args) => $options.handleModifyPwd && $options.handleModifyPwd(...args), "07"),
+    b: common_vendor.o((...args) => $options.handleCampusAuth && $options.handleCampusAuth(...args), "03"),
     c: $data.notifyEnabled,
-    d: common_vendor.o((...args) => $options.handleNotifyChange && $options.handleNotifyChange(...args)),
-    e: common_vendor.o((...args) => $options.handleClearCache && $options.handleClearCache(...args)),
-    f: common_vendor.o((...args) => $options.handleLogout && $options.handleLogout(...args))
+    d: common_vendor.o((...args) => $options.handleNotifyChange && $options.handleNotifyChange(...args), "1d"),
+    e: common_vendor.o((...args) => $options.handleClearCache && $options.handleClearCache(...args), "5a"),
+    f: common_vendor.o((...args) => $options.handleLogout && $options.handleLogout(...args), "c7")
   };
 }
 const MiniProgramPage = /* @__PURE__ */ common_vendor._export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-7fad0a1c"]]);

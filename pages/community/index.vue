@@ -178,10 +178,15 @@ export default {
   onLoad() {
 	  console.log("========== onLoad 执行 ==========")
     this.loadTalentList()
-    const my = uni.getStorageSync('myCard')
-    if (my) {
-      this.hasMyCard = true
-    }
+	
+    // 兼容旧数据：如果有myCard缓存但没有myCardId缓存，自动同步
+      const my = uni.getStorageSync('myCard')
+      if (my && my.cardId && !uni.getStorageSync('myCardId')) {
+        uni.setStorageSync('myCardId', my.cardId)
+        this.hasMyCard = true
+      } else if (uni.getStorageSync('myCardId')) {
+        this.hasMyCard = true
+      }
   },
   methods: {
     // 获取人才卡片列表
@@ -221,7 +226,7 @@ async loadTalentList() {
   }
 },
 
- // 新增：调用接口获取我的人才卡片
+ // 调用接口获取我的人才卡片
     async loadMyTalentCard() {
       try {
         const res = await api.getMyTalentCard()
@@ -229,6 +234,11 @@ async loadTalentList() {
         
         if (res && res.code === 200 && res.data) {
           this.hasMyCard = true
+		  // 缓存自己的卡片ID到本地，供详情页判断使用
+		  uni.setStorageSync('myCardId', res.data.cardId)
+		  // 同时保留原有的myCard缓存（兼容旧逻辑）
+		  uni.setStorageSync('myCard', res.data)
+		  
           // 把接口返回的数据，回填到 form 里
           this.form = {
             ...this.form, // 保留默认值
@@ -238,12 +248,18 @@ async loadTalentList() {
           }
         } else {
           // 没有我的卡片，重置状态
+		  uni.removeStorageSync('myCardId')
+		        uni.removeStorageSync('myCard')
+				
           this.hasMyCard = false
           this.resetForm()
         }
       } catch (e) {
         console.error('获取我的卡片失败（可能还没有创建）', e)
         // 接口报错也没关系，可能是还没创建卡片
+		// 接口报错也清除缓存，避免使用过期数据
+		    uni.removeStorageSync('myCardId')
+		    uni.removeStorageSync('myCard')
         this.hasMyCard = false
       }
     },
@@ -490,6 +506,10 @@ async loadTalentList() {
              this.hasMyCard = true
              this.closeAddModal()
              
+			 // 重新获取自己的卡片数据并更新缓存
+			   await this.loadMyTalentCard()
+			   
+			   
              // 刷新人才列表
              await this.loadTalentList()
            } else {

@@ -138,6 +138,8 @@ export default {
      // 统一加载数据
         async loadData() {
           try {
+			  
+			  
             // 1. 加载组队邀请数据
             const [sentRes, receivedRes] = await Promise.all([
               api.getSentTalentInvitations({ page: 1, size: 10 }),
@@ -145,6 +147,7 @@ export default {
             ])
     
             if (sentRes.code === 200) {
+				console.log('✅ 我发送的邀请接口原始数据：', sentRes.data);
               this.sentInviteList = this.formatInviteData(sentRes.data || [])
             }
     
@@ -165,6 +168,11 @@ export default {
             if (receivedAppRes.code === 200) {
               this.receivedExchangeRequestList = this.formatRequestData(receivedAppRes.data || [])
             }
+			
+			if (sentRes.code === 200) {
+			  console.log('✅ 我发送的邀请接口原始数据：', sentRes.data); // 重点查看每条数据的字段
+			  this.sentInviteList = this.formatInviteData(sentRes.data || [], 'sent');
+			}
           } catch (error) {
             console.error('加载消息数据失败', error)
             uni.$u.toast('数据加载失败')
@@ -211,34 +219,84 @@ export default {
       return m[status] != null ? m[status] : '沟通中'
     },
 	
-	
-	    // 格式化组队邀请数据 (根据实际接口返回字段调整)
-	    formatInviteData(list) {
-	      return list.map((item) => ({
-	        id: item.id,
-			projectId: item.projectId || item.id,
-	        avatar: item.avatar || '/static/default-avatar.png',
-	        name: item.name || item.projectName || '未知用户',
-	        time: item.time || item.createTime || '刚刚',
-	        content: item.content || `邀请您加入 ${item.projectName || '项目'}`,
-	        status: item.status || '待处理',
-	        isNew: item.isNew || false
-	      }))
-	    },
+   
+   // 格式化组队邀请数据 (100%匹配接口返回字段)
+   formatInviteData(list, type) {
+     return list.map((item) => {
+       // 基础通用字段
+       const baseData = {
+         id: item.invitationId || item.id, // 优先使用接口返回的invitationId
+         projectId: item.projectId || item.id,
+         projectName: item.projectName || '未知项目',
+         time: this.formatTime(item.sendTime) || '刚刚', // 接口返回的是sendTime
+         status: this.inviteStatusText(item.status) || '待处理',
+         isNew: !item.readStatus, // 接口返回readStatus: false表示未读
+         talentCardId: item.talentCardId, // 保存人才卡片ID
+         invitationMessage: item.invitationMessage, // 保存邀请附言
+         contactInfo: item.contactInfo || ''
+	   };
+   
+       // 区分发送/收到的邀请
+       if (type === 'sent') {
+         // ======================
+         // 我发送的邀请：显示【对方/被邀请人】信息
+         // 接口字段：counterpartXXX = 被邀请人信息
+         // ======================
+         return {
+           ...baseData,
+           // 被邀请人ID（你需要的字段）
+           counterpartUserId: item.counterpartUserId,
+           // 被邀请人姓名
+           name: item.counterpartNickname || '未知用户',
+           // 被邀请人头像
+           avatar: item.counterpartAvatar || '/static/default-avatar.png',
+           // 文案：邀请XXX加入项目
+           content: item.invitationMessage || `邀请${item.counterpartNickname || '该用户'}加入 ${item.projectName || '项目'}`
+         };
+       } else {
+         // ======================
+         // 我收到的邀请：显示【对方/邀请人】信息
+         // 注意：如果收到的邀请接口字段不同，这里需要对应调整
+         // ======================
+         return {
+           ...baseData,
+           // 邀请人ID
+           inviterUserId: item.counterpartUserId,
+           // 邀请人姓名
+           name: item.counterpartNickname || '未知用户',
+           // 邀请人头像
+           avatar: item.counterpartAvatar || '/static/default-avatar.png',
+           // 文案：邀请您加入项目
+           content: item.invitationMessage || `邀请您加入 ${item.projectName || '项目'}`
+         };
+       }
+     });
+   },
+   // 组队邀请状态映射（100%匹配接口数字状态）
+   inviteStatusText(status) {
+     const statusMap = {
+       0: '待处理',
+       1: '已接受',
+       2: '已拒绝',
+       3: '已过期'
+     };
+     return statusMap[status] || '待处理';
+   },
 	
 	// 格式化申请数据 (根据实际接口返回字段调整)
-	    formatRequestData(list) {
-	      return list.map((item) => ({
-	        id: item.id,
-			 projectId: item.projectId || item.id,
-	        avatar: item.avatar || '/static/default-avatar.png',
-	        name: item.name || item.projectName || '未知项目',
-	        time: item.time || item.createTime || '刚刚',
-	        content: item.content || `申请加入 ${item.projectName || '项目'}`,
-	        status: item.status || '待处理',
-	        isNew: item.isNew || false
-	      }))
-	    },
+	formatRequestData(list) {
+	  return list.map((item) => ({
+		id: item.id,
+		 projectId: item.projectId || item.id,
+		avatar: item.avatar || '/static/default-avatar.png',
+		name: item.name || item.projectName || '未知项目',
+		time: item.time || item.createTime || '刚刚',
+		content: item.content || `申请加入 ${item.projectName || '项目'}`,
+		status: item.status || '待处理',
+		isNew: item.isNew || false,
+		contactInfo: item.contactInfo || ''
+	  }))
+	},
 	
     handleInvite(item) {
       console.log('点击卡片:', item)

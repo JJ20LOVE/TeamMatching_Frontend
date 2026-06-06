@@ -33,7 +33,7 @@ const _sfc_main = {
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   return {
     a: $props.src || $props.defaultAvatar,
-    b: common_vendor.o((...args) => $options.handleImgError && $options.handleImgError(...args)),
+    b: common_vendor.o((...args) => $options.handleImgError && $options.handleImgError(...args), "35"),
     c: $props.size + "px",
     d: $props.size + "px"
   };

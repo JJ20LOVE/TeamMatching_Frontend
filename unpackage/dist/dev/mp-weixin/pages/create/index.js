@@ -8,7 +8,7 @@ const _sfc_main = {
     return {
       currentStep: 1,
       scrollTop: 0,
-      stepStatus: { 1: false, 2: false, 3: false },
+      stepStatus: { 1: false, 2: false },
       form: {
         name: "",
         desc: "",
@@ -70,8 +70,7 @@ const _sfc_main = {
       if (!this.form.deadlineTime) {
         this.form.deadlineTime = "23:59";
       }
-      this.currentStep = draft.currentStep;
-      this.stepStatus = draft.stepStatus;
+      this.applyDraftNavigation(draft);
       common_vendor.index.setNavigationBarTitle({ title: "新建项目" });
       common_vendor.index.showToast({ title: "已加载草稿", icon: "success" });
     });
@@ -86,55 +85,77 @@ const _sfc_main = {
     });
   },
   methods: {
-    validateStep(step) {
+    /** 原步骤 1 + 2 合并后的校验 */
+    validateForm() {
       var _a, _b, _c;
-      if (step === 1) {
-        const name = (_a = this.form.name) == null ? void 0 : _a.trim();
-        const desc = (_b = this.form.desc) == null ? void 0 : _b.trim();
-        const category = (_c = this.form.category) == null ? void 0 : _c.trim();
-        if (!name)
-          return { ok: false, msg: "请填写项目名称" };
-        if (!desc)
-          return { ok: false, msg: "请填写项目描述" };
-        if (!category)
-          return { ok: false, msg: "请选择竞赛类别" };
-        if (!Array.isArray(this.form.roles) || this.form.roles.length === 0) {
-          return { ok: false, msg: "请至少添加一个角色需求" };
-        }
-        for (let i = 0; i < this.form.roles.length; i++) {
-          const r = this.form.roles[i] || {};
-          const roleName = String(r.name || "").trim();
-          const count = String(r.count || "").trim();
-          if (!roleName)
-            return { ok: false, msg: `请填写角色名称 ${i + 1}` };
-          if (!count)
-            return { ok: false, msg: `请填写角色 ${i + 1} 的招募数量` };
-          const n = Number(count);
-          if (!Number.isFinite(n) || n <= 0 || !Number.isInteger(n)) {
-            return { ok: false, msg: `角色 ${i + 1} 的招募数量需为正整数` };
-          }
-        }
-        return { ok: true };
+      const name = (_a = this.form.name) == null ? void 0 : _a.trim();
+      const desc = (_b = this.form.desc) == null ? void 0 : _b.trim();
+      const category = (_c = this.form.category) == null ? void 0 : _c.trim();
+      if (!name)
+        return { ok: false, msg: "请填写项目名称" };
+      if (!desc)
+        return { ok: false, msg: "请填写项目描述" };
+      if (!category)
+        return { ok: false, msg: "请选择竞赛类别" };
+      if (!Array.isArray(this.form.roles) || this.form.roles.length === 0) {
+        return { ok: false, msg: "请至少添加一个角色需求" };
       }
-      if (step === 2) {
-        const deadline = this.buildDeadlineRecruit();
-        if (!deadline)
-          return { ok: false, msg: "请选择截止时间" };
-        if (this.form.isAnonymous && !String(this.form.contactInfo || "").trim()) {
-          return { ok: false, msg: "匿名发布请填写对外联系方式" };
+      for (let i = 0; i < this.form.roles.length; i++) {
+        const r = this.form.roles[i] || {};
+        const roleName = String(r.name || "").trim();
+        const count = String(r.count || "").trim();
+        if (!roleName)
+          return { ok: false, msg: `请填写角色名称 ${i + 1}` };
+        if (!count)
+          return { ok: false, msg: `请填写角色 ${i + 1} 的招募数量` };
+        const n = Number(count);
+        if (!Number.isFinite(n) || n <= 0 || !Number.isInteger(n)) {
+          return { ok: false, msg: `角色 ${i + 1} 的招募数量需为正整数` };
         }
-        return { ok: true };
       }
-      if (step === 3) {
-        const v1 = this.validateStep(1);
-        if (!v1.ok)
-          return v1;
-        const v2 = this.validateStep(2);
-        if (!v2.ok)
-          return v2;
-        return { ok: true };
+      const deadline = this.buildDeadlineRecruit();
+      if (!deadline)
+        return { ok: false, msg: "请选择截止时间" };
+      if (this.form.isAnonymous && !String(this.form.contactInfo || "").trim()) {
+        return { ok: false, msg: "匿名发布请填写对外联系方式" };
       }
       return { ok: true };
+    },
+    /** 恢复草稿时的步骤（兼容旧版三步 wizard） */
+    applyDraftNavigation(draft) {
+      if (draft.wizard === "v2" && Number(draft.currentStep) === 2) {
+        const v = this.validateForm();
+        if (v.ok) {
+          this.currentStep = 2;
+          this.stepStatus = { 1: true, 2: true };
+          return;
+        }
+      }
+      const cs = Number(draft.currentStep) || 1;
+      if (cs >= 3) {
+        const v = this.validateForm();
+        if (v.ok) {
+          this.currentStep = 2;
+          this.stepStatus = { 1: true, 2: true };
+          return;
+        }
+      }
+      this.currentStep = 1;
+      this.stepStatus = { 1: false, 2: false };
+    },
+    goToPreview() {
+      const v = this.validateForm();
+      if (!v.ok) {
+        common_vendor.index.showToast({ title: v.msg, icon: "none" });
+        return;
+      }
+      this.stepStatus = { 1: true, 2: true };
+      this.currentStep = 2;
+      this.scrollTop = 0;
+    },
+    backToEdit() {
+      this.currentStep = 1;
+      this.scrollTop = 0;
     },
     onDeadlineDateChange(e) {
       this.form.deadlineDate = e.detail.value;
@@ -150,11 +171,22 @@ const _sfc_main = {
       return `${d}T${t}:00`;
     },
     goStep(step) {
-      if (this.stepStatus[step] || step <= this.currentStep) {
+      if (step === this.currentStep)
+        return;
+      if (step < this.currentStep) {
         this.currentStep = step;
         this.scrollTop = 0;
-      } else {
-        common_vendor.index.showToast({ title: "请先完成当前步骤", icon: "none" });
+        return;
+      }
+      if (step === 2) {
+        const v = this.validateForm();
+        if (!v.ok) {
+          common_vendor.index.showToast({ title: v.msg, icon: "none" });
+          return;
+        }
+        this.stepStatus = { 1: true, 2: true };
+        this.currentStep = 2;
+        this.scrollTop = 0;
       }
     },
     selectCategory() {
@@ -231,7 +263,7 @@ const _sfc_main = {
       this.editingProjectId = null;
       this.editingDraftId = null;
       this.currentStep = 1;
-      this.stepStatus = { 1: false, 2: false, 3: false };
+      this.stepStatus = { 1: false, 2: false };
       this.form = {
         name: "",
         desc: "",
@@ -300,11 +332,11 @@ const _sfc_main = {
         this.editingProjectId = projectId;
         this.applyProjectDetailToForm(data);
         this.currentStep = 1;
-        this.stepStatus = { 1: true, 2: true, 3: true };
+        this.stepStatus = { 1: true, 2: true };
         common_vendor.index.setNavigationBarTitle({ title: "编辑项目" });
         common_vendor.index.showToast({ title: "已进入编辑", icon: "success" });
       } catch (err) {
-        common_vendor.index.__f__("error", "at pages/create/index.vue:499", "加载项目失败", err);
+        common_vendor.index.__f__("error", "at pages/create/index.vue:526", "加载项目失败", err);
         common_vendor.index.showToast({ title: "加载失败", icon: "none" });
       }
     },
@@ -318,8 +350,9 @@ const _sfc_main = {
         return;
       }
       const draftData = {
+        wizard: "v2",
         currentStep: this.currentStep,
-        stepStatus: { ...this.stepStatus },
+        stepStatus: { 1: !!this.stepStatus[1], 2: !!this.stepStatus[2] },
         form: JSON.parse(JSON.stringify(this.form))
       };
       let drafts = common_vendor.index.getStorageSync("projectDrafts") || [];
@@ -340,7 +373,7 @@ const _sfc_main = {
       common_vendor.index.setStorageSync("projectDrafts", drafts);
       setTimeout(() => {
         this.currentStep = 1;
-        this.stepStatus = { 1: false, 2: false, 3: false };
+        this.stepStatus = { 1: false, 2: false };
         this.form = {
           name: "",
           desc: "",
@@ -359,20 +392,6 @@ const _sfc_main = {
         };
         this.editingDraftId = null;
       }, 1500);
-    },
-    nextStep() {
-      if (this.currentStep < 3) {
-        const v = this.validateStep(this.currentStep);
-        if (!v.ok) {
-          common_vendor.index.showToast({ title: v.msg, icon: "none" });
-          return;
-        }
-        this.stepStatus[this.currentStep] = true;
-        this.currentStep++;
-        this.scrollTop = 0;
-      } else {
-        this.submitProject();
-      }
     },
     // ======================
     // ✅ 发布项目 → 自动删除草稿
@@ -405,7 +424,7 @@ const _sfc_main = {
     },
     async submitProject() {
       var _a;
-      const v = this.validateStep(3);
+      const v = this.validateForm();
       if (!v.ok) {
         common_vendor.index.showToast({ title: v.msg, icon: "none" });
         return;
@@ -441,7 +460,7 @@ const _sfc_main = {
           }
         }, 600);
       } catch (err) {
-        common_vendor.index.__f__("error", "at pages/create/index.vue:651", isUpdate ? "保存失败" : "发布失败", err);
+        common_vendor.index.__f__("error", "at pages/create/index.vue:664", isUpdate ? "保存失败" : "发布失败", err);
         common_vendor.index.showToast({
           title: ((_a = err == null ? void 0 : err.data) == null ? void 0 : _a.message) || (err == null ? void 0 : err.message) || (isUpdate ? "保存失败" : "发布失败"),
           icon: "none"
@@ -458,47 +477,45 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   return common_vendor.e({
     a: $data.editingProjectId
   }, $data.editingProjectId ? {
-    b: common_vendor.o((...args) => $options.onBackFromEdit && $options.onBackFromEdit(...args))
+    b: common_vendor.o((...args) => $options.onBackFromEdit && $options.onBackFromEdit(...args), "98")
   } : {}, {
     c: $data.stepStatus[1]
   }, $data.stepStatus[1] ? {} : {}, {
     d: common_vendor.n($data.stepStatus[1] ? "done" : $data.currentStep === 1 ? "active" : ""),
-    e: common_vendor.o(($event) => $options.goStep(1)),
+    e: common_vendor.o(($event) => $options.goStep(1), "61"),
     f: $data.stepStatus[2]
   }, $data.stepStatus[2] ? {} : {}, {
     g: common_vendor.n($data.stepStatus[2] ? "done" : $data.currentStep === 2 ? "active" : ""),
-    h: common_vendor.o(($event) => $options.goStep(2)),
-    i: common_vendor.n($data.stepStatus[3] ? "done" : $data.currentStep === 3 ? "active" : ""),
-    j: common_vendor.o(($event) => $options.goStep(3)),
-    k: $data.currentStep === 1
-  }, $data.currentStep === 1 ? {
-    l: $data.form.name,
-    m: common_vendor.o(($event) => $data.form.name = $event.detail.value),
-    n: $data.form.desc,
-    o: common_vendor.o(($event) => $data.form.desc = $event.detail.value),
-    p: common_vendor.p({
+    h: common_vendor.o(($event) => $options.goStep(2), "0f"),
+    i: $data.currentStep === 1
+  }, $data.currentStep === 1 ? common_vendor.e({
+    j: $data.form.name,
+    k: common_vendor.o(($event) => $data.form.name = $event.detail.value, "d6"),
+    l: $data.form.desc,
+    m: common_vendor.o(($event) => $data.form.desc = $event.detail.value, "26"),
+    n: common_vendor.p({
       title: "项目基本信息"
     }),
-    q: common_vendor.t($data.form.category || "请选择（如大创、挑战杯）"),
-    r: common_vendor.o((...args) => $options.selectCategory && $options.selectCategory(...args)),
-    s: common_vendor.t($options.levelDisplay),
-    t: common_vendor.o((...args) => $options.selectLevel && $options.selectLevel(...args)),
-    v: common_vendor.t($data.form.projectType || "请选择"),
-    w: common_vendor.o((...args) => $options.selectProjectType && $options.selectProjectType(...args)),
-    x: common_vendor.t($options.apiStatusDisplay),
-    y: common_vendor.o((...args) => $options.selectApiStatus && $options.selectApiStatus(...args)),
-    z: common_vendor.p({
+    o: common_vendor.t($data.form.category || "请选择（如大创、挑战杯）"),
+    p: common_vendor.o((...args) => $options.selectCategory && $options.selectCategory(...args), "0d"),
+    q: common_vendor.t($options.levelDisplay),
+    r: common_vendor.o((...args) => $options.selectLevel && $options.selectLevel(...args), "e2"),
+    s: common_vendor.t($data.form.projectType || "请选择"),
+    t: common_vendor.o((...args) => $options.selectProjectType && $options.selectProjectType(...args), "9c"),
+    v: common_vendor.t($options.apiStatusDisplay),
+    w: common_vendor.o((...args) => $options.selectApiStatus && $options.selectApiStatus(...args), "13"),
+    x: common_vendor.p({
       title: "赛道与分级（接口 belongTrack / level）"
     }),
-    A: $data.form.projectFeatures,
-    B: common_vendor.o(($event) => $data.form.projectFeatures = $event.detail.value),
-    C: $data.form.tags,
-    D: common_vendor.o(($event) => $data.form.tags = $event.detail.value),
-    E: common_vendor.p({
+    y: $data.form.projectFeatures,
+    z: common_vendor.o(($event) => $data.form.projectFeatures = $event.detail.value, "e2"),
+    A: $data.form.tags,
+    B: common_vendor.o(($event) => $data.form.tags = $event.detail.value, "2d"),
+    C: common_vendor.p({
       title: "亮点与标签（接口 projectFeatures / tags）"
     }),
-    F: common_vendor.o((...args) => $options.addRole && $options.addRole(...args)),
-    G: common_vendor.f($data.form.roles, (item, idx, i0) => {
+    D: common_vendor.o((...args) => $options.addRole && $options.addRole(...args), "2c"),
+    E: common_vendor.f($data.form.roles, (item, idx, i0) => {
       return {
         a: common_vendor.t(idx + 1),
         b: item.name,
@@ -508,65 +525,62 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
         f: idx
       };
     }),
-    H: common_vendor.p({
+    F: common_vendor.p({
       title: "招聘需求"
-    })
-  } : {}, {
-    I: $data.currentStep === 2
-  }, $data.currentStep === 2 ? common_vendor.e({
-    J: common_vendor.t($data.form.deadlineDate || "选择日期"),
-    K: $data.form.deadlineDate,
-    L: common_vendor.o((...args) => $options.onDeadlineDateChange && $options.onDeadlineDateChange(...args)),
-    M: common_vendor.t($data.form.deadlineTime || "选择时间"),
-    N: $data.form.deadlineTime,
-    O: common_vendor.o((...args) => $options.onDeadlineTimeChange && $options.onDeadlineTimeChange(...args)),
-    P: common_vendor.n($data.form.allowCrossMajor ? "on" : ""),
-    Q: common_vendor.o(($event) => $data.form.allowCrossMajor = !$data.form.allowCrossMajor),
-    R: common_vendor.n($data.form.isAnonymous ? "on" : ""),
-    S: common_vendor.o(($event) => $data.form.isAnonymous = !$data.form.isAnonymous),
-    T: $data.form.isAnonymous
+    }),
+    G: common_vendor.t($data.form.deadlineDate || "选择日期"),
+    H: $data.form.deadlineDate,
+    I: common_vendor.o((...args) => $options.onDeadlineDateChange && $options.onDeadlineDateChange(...args), "0a"),
+    J: common_vendor.t($data.form.deadlineTime || "选择时间"),
+    K: $data.form.deadlineTime,
+    L: common_vendor.o((...args) => $options.onDeadlineTimeChange && $options.onDeadlineTimeChange(...args), "75"),
+    M: common_vendor.n($data.form.allowCrossMajor ? "on" : ""),
+    N: common_vendor.o(($event) => $data.form.allowCrossMajor = !$data.form.allowCrossMajor, "e5"),
+    O: common_vendor.n($data.form.isAnonymous ? "on" : ""),
+    P: common_vendor.o(($event) => $data.form.isAnonymous = !$data.form.isAnonymous, "8a"),
+    Q: $data.form.isAnonymous
   }, $data.form.isAnonymous ? {
-    U: $data.form.contactInfo,
-    V: common_vendor.o(($event) => $data.form.contactInfo = $event.detail.value)
+    R: $data.form.contactInfo,
+    S: common_vendor.o(($event) => $data.form.contactInfo = $event.detail.value, "8a")
   } : {}, {
-    W: common_vendor.p({
+    T: common_vendor.p({
       title: "招募设置"
     }),
-    X: common_vendor.f($data.form.roles, (item, idx, i0) => {
+    U: common_vendor.f($data.form.roles, (item, idx, i0) => {
       return {
         a: common_vendor.t(item.name || "未命名角色"),
         b: common_vendor.t(item.count || 0),
         c: item.requirement,
-        d: common_vendor.o(($event) => item.requirement = $event.detail.value, idx),
-        e: idx
+        d: common_vendor.o(($event) => item.requirement = $event.detail.value, "req-" + idx),
+        e: "req-" + idx
       };
     }),
-    Y: common_vendor.p({
+    V: common_vendor.p({
       title: "角色详情配置"
     })
   }) : {}, {
-    Z: $data.currentStep === 3
-  }, $data.currentStep === 3 ? common_vendor.e({
-    aa: common_vendor.t($data.form.name || "基于AI的校园组队平台"),
-    ab: common_vendor.t($data.form.category || "大创项目"),
-    ac: common_vendor.t($options.apiStatusDisplay),
-    ad: common_vendor.t($options.levelDisplay),
-    ae: common_vendor.t($data.form.projectType || "创新训练"),
-    af: $data.form.projectFeatures
+    W: $data.currentStep === 2
+  }, $data.currentStep === 2 ? common_vendor.e({
+    X: common_vendor.t($data.form.name || "基于AI的校园组队平台"),
+    Y: common_vendor.t($data.form.category || "大创项目"),
+    Z: common_vendor.t($options.apiStatusDisplay),
+    aa: common_vendor.t($options.levelDisplay),
+    ab: common_vendor.t($data.form.projectType || "创新训练"),
+    ac: $data.form.projectFeatures
   }, $data.form.projectFeatures ? {
-    ag: common_vendor.t($data.form.projectFeatures)
+    ad: common_vendor.t($data.form.projectFeatures)
   } : {}, {
-    ah: $data.form.tags
+    ae: $data.form.tags
   }, $data.form.tags ? {
-    ai: common_vendor.t($data.form.tags)
+    af: common_vendor.t($data.form.tags)
   } : {}, {
-    aj: $data.form.isAnonymous
+    ag: $data.form.isAnonymous
   }, $data.form.isAnonymous ? {
-    ak: common_vendor.t($data.form.contactInfo || "未填写")
+    ah: common_vendor.t($data.form.contactInfo || "未填写")
   } : {}, {
-    al: common_vendor.t($data.form.desc || "本项目旨在利用人工智能技术，为华师大学生提供一个高效，精准的比赛组队平台"),
-    am: common_vendor.t($options.deadlinePreview || "2025-01-23 23:59"),
-    an: common_vendor.f($data.form.roles, (item, idx, i0) => {
+    ai: common_vendor.t($data.form.desc || "本项目旨在利用人工智能技术，为华师大学生提供一个高效，精准的比赛组队平台"),
+    aj: common_vendor.t($options.deadlinePreview || "2025-01-23 23:59"),
+    ak: common_vendor.f($data.form.roles, (item, idx, i0) => {
       return {
         a: common_vendor.t(item.name || "前端开发"),
         b: common_vendor.t(item.count || 2),
@@ -575,13 +589,19 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
       };
     })
   }) : {}, {
-    ao: $data.scrollTop,
-    ap: !$data.editingProjectId
+    al: $data.scrollTop,
+    am: $data.currentStep === 1
+  }, $data.currentStep === 1 ? common_vendor.e({
+    an: !$data.editingProjectId
   }, !$data.editingProjectId ? {
-    aq: common_vendor.o((...args) => $options.saveDraft && $options.saveDraft(...args))
+    ao: common_vendor.o((...args) => $options.saveDraft && $options.saveDraft(...args), "c7")
   } : {}, {
-    ar: common_vendor.t($data.currentStep === 3 ? $data.editingProjectId ? "保存修改" : "发布" : "下一步"),
-    as: common_vendor.o((...args) => $options.nextStep && $options.nextStep(...args))
+    ap: common_vendor.t($data.editingProjectId ? "预览并保存" : "发布"),
+    aq: common_vendor.o((...args) => $options.goToPreview && $options.goToPreview(...args), "c4")
+  }) : {
+    ar: common_vendor.o((...args) => $options.backToEdit && $options.backToEdit(...args), "ec"),
+    as: common_vendor.t($data.editingProjectId ? "保存修改" : "确认发布"),
+    at: common_vendor.o((...args) => $options.submitProject && $options.submitProject(...args), "c7")
   });
 }
 const MiniProgramPage = /* @__PURE__ */ common_vendor._export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-1cd35ab0"]]);

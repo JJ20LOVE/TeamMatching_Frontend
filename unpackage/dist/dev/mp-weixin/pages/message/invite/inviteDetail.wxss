@@ -146,3 +146,9 @@
 .accept-btn.data-v-6ff082f0:active {
   background-color: #002673;
 }
+.inviter-contact.data-v-6ff082f0 {
+  font-size: 14px;
+  color: #003399;
+  margin-top: 5px;
+  display: block;
+}

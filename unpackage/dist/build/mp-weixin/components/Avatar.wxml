@@ -1,0 +1,1 @@
+<view class="avatar-container data-v-e35dcd28" style="{{'width:' + c + ';' + ('height:' + d)}}"><image class="avatar-img data-v-e35dcd28" src="{{a}}" mode="aspectFill" binderror="{{b}}"></image></view>

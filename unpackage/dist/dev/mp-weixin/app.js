@@ -3,6 +3,7 @@ Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
 const common_vendor = require("./common/vendor.js");
 const common_config_env = require("./common/config/env.js");
 const common_api_index = require("./common/api/index.js");
+const common_http_request = require("./common/http/request.js");
 if (!Math) {
   "./pages/login/login.js";
   "./pages/login/register.js";
@@ -24,8 +25,10 @@ if (!Math) {
   "./pages/user/auth.js";
   "./pages/user/my-projects.js";
   "./pages/user/my-favorites.js";
+  "./pages/user/resume.js";
   "./pages/settings/settings.js";
   "./pages/user/feedback.js";
+  "./pages/userProfile/userProfile.js";
 }
 const _sfc_main = {
   onLaunch: function() {
@@ -44,12 +47,7 @@ function createApp() {
   app.config.globalProperties.$moment = common_vendor.hooks;
   app.config.globalProperties.$config = common_config_env.local;
   app.config.globalProperties.$api = common_api_index.api;
-  "./common/http/request.js".then((requestModule) => {
-    const requestInit = requestModule.default || requestModule;
-    requestInit(app);
-  }).catch((err) => {
-    common_vendor.index.__f__("error", "at main.js:59", "请求配置初始化失败：", err);
-  });
+  common_http_request.requestInit();
   return { app };
 }
 createApp().app.mount("#app");

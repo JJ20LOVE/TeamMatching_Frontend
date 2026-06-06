@@ -229,6 +229,11 @@ export default {
     async loadUserDetail(cardId) {
       uni.showLoading({ title: '加载中...' })
       try {
+		  // ======================
+		  // 关键：判断是不是自己
+		  // ======================
+		  this.checkIsMySelf(cardId)
+		  
         const res = await api.getTalentCardDetail(cardId)
         if (res && res.code === 200 && res.data) {
           this.user = {
@@ -237,10 +242,6 @@ export default {
             tags: res.data.skillTags ? res.data.skillTags.split(',').map(t => t.trim()).filter(t => t) : []
           }
 
-          // ======================
-          // 关键：判断是不是自己
-          // ======================
-          this.checkIsMySelf(cardId)
 
           uni.setNavigationBarTitle({ title: this.user.displayName || this.user.name || '人才详情' })
         }
@@ -254,7 +255,7 @@ export default {
     // ======================
     // 判断是否是自己的卡片
     // ======================
-    async checkIsMySelf(cardId) {
+ /*   async checkIsMySelf(cardId) {
       try {
         const myRes = await api.getMyTalentCard()
         if (myRes.code === 200 && myRes.data) {
@@ -265,6 +266,14 @@ export default {
         this.isMySelf = false
       }
     },
+*/
+
+checkIsMySelf(cardId) {
+  // 从本地缓存获取当前登录用户自己的卡片ID
+  const myCardId = uni.getStorageSync('myCardId') || ''
+  // 统一转为字符串比对，避免数字/字符串类型不一致导致的判断错误
+  this.isMySelf = String(myCardId) === String(cardId)
+},
 
     async loadMyProjects() {
       uni.showLoading({ title: '加载项目列表...' })

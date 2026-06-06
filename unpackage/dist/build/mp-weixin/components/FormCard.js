@@ -1,0 +1,1 @@
+"use strict";const t=require("../common/vendor.js"),e={name:"FormCard",props:{title:{type:String,default:""}}};const r=t._export_sfc(e,[["render",function(e,r,n,o,a,c){return t.e({a:n.title},n.title?{b:t.t(n.title)}:{})}],["__scopeId","data-v-0937ab27"]]);wx.createComponent(r);

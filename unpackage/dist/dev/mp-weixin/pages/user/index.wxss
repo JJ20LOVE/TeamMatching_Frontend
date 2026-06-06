@@ -153,6 +153,19 @@
   display: flex;
   align-items: center;
 }
+.item-left-stack {
+  align-items: flex-start;
+}
+.item-text-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+.item-sub {
+  font-size: 22rpx;
+  color: #999;
+  line-height: 1.35;
+}
 .item-icon-circle {
   width: 40rpx;
   height: 40rpx;

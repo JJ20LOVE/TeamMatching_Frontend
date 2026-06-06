@@ -20,8 +20,10 @@
     "pages/user/auth",
     "pages/user/my-projects",
     "pages/user/my-favorites",
+    "pages/user/resume",
     "pages/settings/settings",
-    "pages/user/feedback"
+    "pages/user/feedback",
+    "pages/userProfile/userProfile"
   ],
   "window": {
     "navigationBarTextStyle": "black",
@@ -39,31 +41,31 @@
       {
         "pagePath": "pages/square/index",
         "text": "项目广场",
-        "iconPath": "static/icon/square.svg",
+        "iconPath": "static/icon/square.png",
         "selectedIconPath": "static/icon/square-a.png"
       },
       {
         "pagePath": "pages/community/index",
-        "text": "公共社区",
-        "iconPath": "static/icon/community.svg",
-        "selectedIconPath": "static/icon/community-a.svg"
+        "text": "人才广场",
+        "iconPath": "static/icon/community.png",
+        "selectedIconPath": "static/icon/community-a.png"
       },
       {
         "pagePath": "pages/create/index",
         "text": "新建项目",
-        "iconPath": "static/icon/new.svg",
+        "iconPath": "static/icon/new.png",
         "selectedIconPath": "static/icon/new-a.png"
       },
       {
         "pagePath": "pages/message/index",
         "text": "消息",
-        "iconPath": "static/icon/message.svg",
-        "selectedIconPath": "static/icon/message-a.svg"
+        "iconPath": "static/icon/message.png",
+        "selectedIconPath": "static/icon/message-a.png"
       },
       {
         "pagePath": "pages/user/index",
         "text": "个人中心",
-        "iconPath": "static/icon/user.svg",
+        "iconPath": "static/icon/user.png",
         "selectedIconPath": "static/icon/user-a.png"
       }
     ]

@@ -11,7 +11,7 @@ export default defineConfig({
 	          changeOrigin: true,
 	          secure: false,
 	          // 关键：把 /api 前缀去掉，转发给后端的是真实接口路径
-	          rewrite: (path) => path.replace(/^\/api/, '')
+	          //rewrite: (path) => path.replace(/^\/api/, '')
 	        }
     }
   },

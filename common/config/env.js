@@ -13,7 +13,7 @@ const dev = {
 
 const local = {
   // 真实后端地址
-  baseUrl: "/api",
+  baseUrl: "http://8.159.150.156:8080",
   useMock: useMock
 };
 

@@ -255,36 +255,36 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
     h: common_vendor.t($data.passedInfo.email)
   } : {}) : common_vendor.e({
     i: $data.mode === "email" ? 1 : "",
-    j: common_vendor.o(($event) => $data.mode = "email"),
+    j: common_vendor.o(($event) => $data.mode = "email", "aa"),
     k: $data.mode === "material" ? 1 : "",
-    l: common_vendor.o(($event) => $data.mode = "material"),
+    l: common_vendor.o(($event) => $data.mode = "material", "40"),
     m: $data.mode === "email"
   }, $data.mode === "email" ? {
     n: $data.emailForm.school,
-    o: common_vendor.o(($event) => $data.emailForm.school = $event.detail.value),
+    o: common_vendor.o(($event) => $data.emailForm.school = $event.detail.value, "85"),
     p: $data.emailForm.email,
-    q: common_vendor.o(($event) => $data.emailForm.email = $event.detail.value),
+    q: common_vendor.o(($event) => $data.emailForm.email = $event.detail.value, "a5"),
     r: $data.emailForm.verifyCode,
-    s: common_vendor.o(($event) => $data.emailForm.verifyCode = $event.detail.value),
+    s: common_vendor.o(($event) => $data.emailForm.verifyCode = $event.detail.value, "25"),
     t: common_vendor.t($data.countdown > 0 ? `${$data.countdown}s` : $data.codeSending ? "发送中..." : "发送验证码"),
     v: $data.codeSending || $data.countdown > 0,
-    w: common_vendor.o((...args) => $options.sendAuthCode && $options.sendAuthCode(...args)),
+    w: common_vendor.o((...args) => $options.sendAuthCode && $options.sendAuthCode(...args), "20"),
     x: common_vendor.t($data.submitting ? "提交中..." : "提交认证"),
     y: $data.submitting,
-    z: common_vendor.o((...args) => $options.submitEmailVerify && $options.submitEmailVerify(...args))
+    z: common_vendor.o((...args) => $options.submitEmailVerify && $options.submitEmailVerify(...args), "46")
   } : common_vendor.e({
     A: $data.materialForm.realName,
-    B: common_vendor.o(($event) => $data.materialForm.realName = $event.detail.value),
+    B: common_vendor.o(($event) => $data.materialForm.realName = $event.detail.value, "87"),
     C: $data.materialForm.studentId,
-    D: common_vendor.o(($event) => $data.materialForm.studentId = $event.detail.value),
+    D: common_vendor.o(($event) => $data.materialForm.studentId = $event.detail.value, "b9"),
     E: $data.materialForm.major,
-    F: common_vendor.o(($event) => $data.materialForm.major = $event.detail.value),
+    F: common_vendor.o(($event) => $data.materialForm.major = $event.detail.value, "fb"),
     G: $data.materialForm.grade,
-    H: common_vendor.o(($event) => $data.materialForm.grade = $event.detail.value),
+    H: common_vendor.o(($event) => $data.materialForm.grade = $event.detail.value, "7b"),
     I: $data.materialForm.email,
-    J: common_vendor.o(($event) => $data.materialForm.email = $event.detail.value),
+    J: common_vendor.o(($event) => $data.materialForm.email = $event.detail.value, "e4"),
     K: $data.uploading,
-    L: common_vendor.o((...args) => $options.chooseAndUpload && $options.chooseAndUpload(...args)),
+    L: common_vendor.o((...args) => $options.chooseAndUpload && $options.chooseAndUpload(...args), "94"),
     M: $data.uploading
   }, $data.uploading ? {} : {}, {
     N: $data.materialFiles.length > 0
@@ -299,7 +299,7 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   } : {}, {
     P: common_vendor.t($data.submitting ? "提交中..." : "提交认证"),
     Q: $data.submitting,
-    R: common_vendor.o((...args) => $options.submitMaterialVerify && $options.submitMaterialVerify(...args))
+    R: common_vendor.o((...args) => $options.submitMaterialVerify && $options.submitMaterialVerify(...args), "c0")
   })), {
     d: $data.status === "passed"
   });

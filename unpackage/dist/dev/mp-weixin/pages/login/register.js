@@ -108,20 +108,20 @@ const _sfc_main = {
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   return {
     a: $data.form.account,
-    b: common_vendor.o(($event) => $data.form.account = $event.detail.value),
+    b: common_vendor.o(($event) => $data.form.account = $event.detail.value, "cf"),
     c: $data.form.nickname,
-    d: common_vendor.o(($event) => $data.form.nickname = $event.detail.value),
+    d: common_vendor.o(($event) => $data.form.nickname = $event.detail.value, "97"),
     e: $data.form.verifyCode,
-    f: common_vendor.o(($event) => $data.form.verifyCode = $event.detail.value),
+    f: common_vendor.o(($event) => $data.form.verifyCode = $event.detail.value, "18"),
     g: common_vendor.t($data.countdown > 0 ? `${$data.countdown}s` : $data.codeSending ? "发送中..." : "发送验证码"),
     h: $data.codeSending || $data.countdown > 0,
-    i: common_vendor.o((...args) => $options.handleSendCode && $options.handleSendCode(...args)),
+    i: common_vendor.o((...args) => $options.handleSendCode && $options.handleSendCode(...args), "7b"),
     j: $data.form.password,
-    k: common_vendor.o(($event) => $data.form.password = $event.detail.value),
+    k: common_vendor.o(($event) => $data.form.password = $event.detail.value, "c6"),
     l: common_vendor.t($data.loading ? "注册中..." : "注册并登录"),
     m: $data.loading,
-    n: common_vendor.o((...args) => $options.handleRegister && $options.handleRegister(...args)),
-    o: common_vendor.o((...args) => $options.goLogin && $options.goLogin(...args))
+    n: common_vendor.o((...args) => $options.handleRegister && $options.handleRegister(...args), "f3"),
+    o: common_vendor.o((...args) => $options.goLogin && $options.goLogin(...args), "0f")
   };
 }
 const MiniProgramPage = /* @__PURE__ */ common_vendor._export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-838b72c9"]]);

@@ -106,16 +106,16 @@ const _sfc_main = {
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   return {
     a: $data.form.account,
-    b: common_vendor.o(($event) => $data.form.account = $event.detail.value),
+    b: common_vendor.o(($event) => $data.form.account = $event.detail.value, "cf"),
     c: $data.form.password,
-    d: common_vendor.o(($event) => $data.form.password = $event.detail.value),
+    d: common_vendor.o(($event) => $data.form.password = $event.detail.value, "0e"),
     e: common_vendor.t($data.loading ? "登录中..." : "登录"),
     f: $data.loading,
-    g: common_vendor.o((...args) => $options.handleLogin && $options.handleLogin(...args)),
+    g: common_vendor.o((...args) => $options.handleLogin && $options.handleLogin(...args), "e8"),
     h: common_vendor.t($data.wxLoading ? "登录中..." : "微信授权并登录"),
     i: $data.wxLoading,
-    j: common_vendor.o((...args) => $options.handleWxLogin && $options.handleWxLogin(...args)),
-    k: common_vendor.o((...args) => $options.goRegister && $options.goRegister(...args))
+    j: common_vendor.o((...args) => $options.handleWxLogin && $options.handleWxLogin(...args), "10"),
+    k: common_vendor.o((...args) => $options.goRegister && $options.goRegister(...args), "73")
   };
 }
 const MiniProgramPage = /* @__PURE__ */ common_vendor._export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-e4e4508d"]]);

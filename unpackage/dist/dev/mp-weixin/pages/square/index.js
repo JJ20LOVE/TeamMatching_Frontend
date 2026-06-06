@@ -85,7 +85,7 @@ const _sfc_main = {
       } else {
         result.sort(() => Math.random() - 0.5);
       }
-      common_vendor.index.__f__("log", "at pages/square/index.vue:227", "最终要渲染的数据：", result);
+      common_vendor.index.__f__("log", "at pages/square/index.vue:229", "最终要渲染的数据：", result);
       return result;
     }
   },
@@ -159,21 +159,21 @@ const _sfc_main = {
       this.loading = true;
       try {
         const res = await common_api_index.api.getProjectList(this.buildProjectListQuery());
-        common_vendor.index.__f__("log", "at pages/square/index.vue:310", "接口原始返回：", res);
+        common_vendor.index.__f__("log", "at pages/square/index.vue:312", "接口原始返回：", res);
         if (res.data && Array.isArray(res.data)) {
           this.projectList = res.data;
         } else if (res.data && res.data.list && Array.isArray(res.data.list)) {
           this.projectList = res.data.list;
         } else {
-          common_vendor.index.__f__("warn", "at pages/square/index.vue:317", "接口返回格式异常或无数据", res);
+          common_vendor.index.__f__("warn", "at pages/square/index.vue:319", "接口返回格式异常或无数据", res);
           this.projectList = [];
         }
       } catch (err) {
-        common_vendor.index.__f__("error", "at pages/square/index.vue:322", "捕获到异常（可能是Code非0），尝试提取数据...", err);
+        common_vendor.index.__f__("error", "at pages/square/index.vue:324", "捕获到异常（可能是Code非0），尝试提取数据...", err);
         const msg = ((_a = err == null ? void 0 : err.data) == null ? void 0 : _a.message) || (err == null ? void 0 : err.message) || (typeof (err == null ? void 0 : err.errMsg) === "string" ? err.errMsg : "") || "获取项目失败";
         common_vendor.index.showToast({ title: msg, icon: "none" });
         if (err.data && Array.isArray(err.data)) {
-          common_vendor.index.__f__("log", "at pages/square/index.vue:332", "从错误中抢救到了数据！");
+          common_vendor.index.__f__("log", "at pages/square/index.vue:334", "从错误中抢救到了数据！");
           this.projectList = err.data;
         } else if (err.data && err.data.data && Array.isArray(err.data.data)) {
           this.projectList = err.data.data;
@@ -202,7 +202,7 @@ const _sfc_main = {
       if (this.isNavigating)
         return;
       this.isNavigating = true;
-      common_vendor.index.__f__("log", "at pages/square/index.vue:362", "点击的项目对象：", project);
+      common_vendor.index.__f__("log", "at pages/square/index.vue:364", "点击的项目对象：", project);
       const id = project.id;
       if (!id) {
         this.isNavigating = false;
@@ -211,7 +211,7 @@ const _sfc_main = {
       common_vendor.index.navigateTo({
         url: `/pages/projectDetail/index?projectId=${id}`,
         fail: (err) => {
-          common_vendor.index.__f__("error", "at pages/square/index.vue:373", "跳转失败", err);
+          common_vendor.index.__f__("error", "at pages/square/index.vue:375", "跳转失败", err);
         },
         complete: () => {
           setTimeout(() => {
@@ -261,30 +261,24 @@ if (!Array) {
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   return common_vendor.e({
     a: $data.currentSort === "recommend" ? 1 : "",
-    b: common_vendor.o(($event) => $options.changeSort("recommend")),
+    b: common_vendor.o(($event) => $options.changeSort("recommend"), "df"),
     c: $data.currentSort === "latest" ? 1 : "",
-    d: common_vendor.o(($event) => $options.changeSort("latest")),
-    e: common_vendor.o((...args) => $options.handleSearch && $options.handleSearch(...args)),
+    d: common_vendor.o(($event) => $options.changeSort("latest"), "e4"),
+    e: common_vendor.o((...args) => $options.handleSearch && $options.handleSearch(...args), "f5"),
     f: $data.searchKeyword,
-    g: common_vendor.o(($event) => $data.searchKeyword = $event.detail.value),
-    h: common_vendor.o((...args) => $options.handleSearch && $options.handleSearch(...args)),
-    i: $data.currentCategory === "all" ? 1 : "",
-    j: common_vendor.o(($event) => $options.changeCategory("all")),
-    k: $data.currentCategory === "internet+" ? 1 : "",
-    l: common_vendor.o(($event) => $options.changeCategory("internet+")),
-    m: $data.currentCategory === "innovation" ? 1 : "",
-    n: common_vendor.o(($event) => $options.changeCategory("innovation")),
-    o: common_vendor.o(($event) => $data.showFilter = true),
-    p: $data.loading
+    g: common_vendor.o(($event) => $data.searchKeyword = $event.detail.value, "4e"),
+    h: common_vendor.o((...args) => $options.handleSearch && $options.handleSearch(...args), "5e"),
+    i: common_vendor.o(($event) => $data.showFilter = true, "b3"),
+    j: $data.loading
   }, $data.loading ? {
-    q: common_vendor.p({
+    k: common_vendor.p({
       show: "true",
       text: "加载项目中..."
     })
   } : common_vendor.e({
-    r: $options.filteredProjects.length === 0
+    l: $options.filteredProjects.length === 0
   }, $options.filteredProjects.length === 0 ? {} : {}, {
-    s: common_vendor.f($options.filteredProjects, (project, index, i0) => {
+    m: common_vendor.f($options.filteredProjects, (project, index, i0) => {
       return {
         a: project.id || index,
         b: common_vendor.o(($event) => $options.goProjectDetail(project), project.id || index),
@@ -295,18 +289,18 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
       };
     })
   }), {
-    t: $data.showFilter
+    n: $data.showFilter
   }, $data.showFilter ? common_vendor.e({
-    v: common_vendor.o((...args) => $options.closeFilter && $options.closeFilter(...args)),
-    w: $data.activeFilterTab === "grade" ? 1 : "",
-    x: common_vendor.o(($event) => $data.activeFilterTab = "grade"),
-    y: $data.activeFilterTab === "competition" ? 1 : "",
-    z: common_vendor.o(($event) => $data.activeFilterTab = "competition"),
-    A: $data.activeFilterTab === "tech" ? 1 : "",
-    B: common_vendor.o(($event) => $data.activeFilterTab = "tech"),
-    C: $data.activeFilterTab === "grade"
+    o: common_vendor.o((...args) => $options.closeFilter && $options.closeFilter(...args), "e5"),
+    p: $data.activeFilterTab === "grade" ? 1 : "",
+    q: common_vendor.o(($event) => $data.activeFilterTab = "grade", "f9"),
+    r: $data.activeFilterTab === "competition" ? 1 : "",
+    s: common_vendor.o(($event) => $data.activeFilterTab = "competition", "a4"),
+    t: $data.activeFilterTab === "tech" ? 1 : "",
+    v: common_vendor.o(($event) => $data.activeFilterTab = "tech", "82"),
+    w: $data.activeFilterTab === "grade"
   }, $data.activeFilterTab === "grade" ? {
-    D: common_vendor.f($data.gradeOptions, (item, k0, i0) => {
+    x: common_vendor.f($data.gradeOptions, (item, k0, i0) => {
       return {
         a: common_vendor.t(item),
         b: $data.selectedGrades.includes(item) ? 1 : "",
@@ -315,9 +309,9 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
       };
     })
   } : {}, {
-    E: $data.activeFilterTab === "competition"
+    y: $data.activeFilterTab === "competition"
   }, $data.activeFilterTab === "competition" ? {
-    F: common_vendor.f($data.competitionOptions, (item, k0, i0) => {
+    z: common_vendor.f($data.competitionOptions, (item, k0, i0) => {
       return {
         a: common_vendor.t(item),
         b: $data.selectedCompetitions.includes(item) ? 1 : "",
@@ -326,9 +320,9 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
       };
     })
   } : {}, {
-    G: $data.activeFilterTab === "tech"
+    A: $data.activeFilterTab === "tech"
   }, $data.activeFilterTab === "tech" ? {
-    H: common_vendor.f($data.techOptions, (item, k0, i0) => {
+    B: common_vendor.f($data.techOptions, (item, k0, i0) => {
       return {
         a: common_vendor.t(item),
         b: $data.selectedTechs.includes(item) ? 1 : "",
@@ -337,11 +331,11 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
       };
     })
   } : {}, {
-    I: common_vendor.o((...args) => $options.clearAllFilter && $options.clearAllFilter(...args)),
-    J: common_vendor.o((...args) => $options.confirmFilter && $options.confirmFilter(...args)),
-    K: common_vendor.o(() => {
-    }),
-    L: common_vendor.o((...args) => $options.closeFilter && $options.closeFilter(...args))
+    C: common_vendor.o((...args) => $options.clearAllFilter && $options.clearAllFilter(...args), "cb"),
+    D: common_vendor.o((...args) => $options.confirmFilter && $options.confirmFilter(...args), "14"),
+    E: common_vendor.o(() => {
+    }, "37"),
+    F: common_vendor.o((...args) => $options.closeFilter && $options.closeFilter(...args), "35")
   }) : {});
 }
 const MiniProgramPage = /* @__PURE__ */ common_vendor._export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-0838208e"]]);

@@ -1,0 +1,1 @@
+<view class="loading-container data-v-5bfc1d37" hidden="{{!b}}"><view class="loading-spinner data-v-5bfc1d37"></view><text class="loading-text data-v-5bfc1d37">{{a}}</text></view>

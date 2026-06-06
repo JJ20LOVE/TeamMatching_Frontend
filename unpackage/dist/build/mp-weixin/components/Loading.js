@@ -1,0 +1,1 @@
+"use strict";const e=require("../common/vendor.js"),t={name:"Loading",props:{show:{type:Boolean,default:!1},text:{type:String,default:"加载中..."}}};const o=e._export_sfc(t,[["render",function(t,o,n,r,s,a){return{a:e.t(n.text),b:n.show}}],["__scopeId","data-v-5bfc1d37"]]);wx.createComponent(o);

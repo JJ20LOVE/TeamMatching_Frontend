@@ -28,6 +28,16 @@
   width: 18px;
 }
 
+/* 新增：空状态样式（和邀请页100%统一） */
+.empty-box.data-v-25f9394e {
+  padding: 120px 24px;
+  text-align: center;
+}
+.empty-text.data-v-25f9394e {
+  font-size: 14px;
+  color: #999;
+}
+
 /* 通知列表（和邀请列表样式一致） */
 .notice-list.data-v-25f9394e {
   padding: 15px;

@@ -18,7 +18,7 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
     d: common_vendor.t($props.project.founder),
     e: common_vendor.t($props.project.status),
     f: common_vendor.n($props.project.statusClass),
-    g: common_vendor.o(($event) => _ctx.$emit("click", $props.project))
+    g: common_vendor.o(($event) => _ctx.$emit("click", $props.project), "f4")
   };
 }
 const Component = /* @__PURE__ */ common_vendor._export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-05ca8cb4"]]);

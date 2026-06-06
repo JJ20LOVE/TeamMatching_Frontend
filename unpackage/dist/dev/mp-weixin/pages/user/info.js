@@ -59,7 +59,7 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
     c: common_vendor.t($data.profile.nickname || $data.profile.username || "未命名用户"),
     d: common_vendor.t($data.profile.major || ""),
     e: common_vendor.t($data.profile.grade || ""),
-    f: common_vendor.o((...args) => $options.goEdit && $options.goEdit(...args)),
+    f: common_vendor.o((...args) => $options.goEdit && $options.goEdit(...args), "1f"),
     g: common_vendor.t($data.profile.email || "—"),
     h: common_vendor.t($options.genderText),
     i: common_vendor.t($data.profile.birthday || "—"),

@@ -1,0 +1,1 @@
+<view class="card-wrapper data-v-0937ab27"><view class="card-body data-v-0937ab27"><view wx:if="{{a}}" class="card-title data-v-0937ab27">{{b}}</view><slot/></view></view>

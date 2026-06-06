@@ -1,0 +1,159 @@
+/**
+ * 这里是uni-app内置的常用样式变量
+ *
+ * uni-app 官方扩展插件及插件市场（https://ext.dcloud.net.cn）上很多三方插件均使用了这些样式变量
+ * 如果你是插件开发者，建议你使用scss预处理，并在插件代码中直接使用这些变量（无需 import 这个文件），方便用户通过搭积木的方式开发整体风格一致的App
+ *
+ */
+/* uni.scss */
+/**
+ * 如果你是App开发者（插件使用者），你可以通过修改这些变量来定制自己的插件主题，实现自定义主题功能
+ *
+ * 如果你的项目同样使用了scss预处理，你也可以直接在你的 scss 代码中使用如下变量，同时无需 import 这个文件
+ */
+/* 颜色变量 */
+/* 行为相关颜色 */
+/* 文字基本颜色 */
+/* 背景颜色 */
+/* 边框颜色 */
+/* 尺寸变量 */
+/* 文字尺寸 */
+/* 图片尺寸 */
+/* Border Radius */
+/* 水平间距 */
+/* 垂直间距 */
+/* 透明度 */
+/* 文章场景相关 */
+.user-page.data-v-9449ecd4 {
+  padding: 32rpx;
+  background-color: #f5f7fb;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+.card.data-v-9449ecd4 {
+  background-color: #ffffff;
+  border-radius: 24rpx;
+  padding: 24rpx 28rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+.section-card.data-v-9449ecd4 {
+  padding-top: 20rpx;
+  padding-bottom: 20rpx;
+}
+.resume-card .resume-toolbar.data-v-9449ecd4 {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 8rpx 0 20rpx;
+}
+.resume-card .resume-toolbar-text.data-v-9449ecd4 {
+  flex: 1;
+  min-width: 0;
+}
+.resume-card .resume-toolbar-line.data-v-9449ecd4 {
+  font-size: 24rpx;
+  color: #64748b;
+  line-height: 1.45;
+}
+.resume-card .resume-upload-pill.data-v-9449ecd4 {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6rpx;
+  padding: 12rpx 28rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(135deg, #eef3ff 0%, #e8edff 100%);
+  border: 1rpx solid rgba(53, 90, 201, 0.35);
+}
+.resume-card .resume-upload-pill.disabled.data-v-9449ecd4 {
+  opacity: 0.55;
+}
+.resume-card .resume-upload-plus.data-v-9449ecd4 {
+  font-size: 28rpx;
+  color: #355ac9;
+  font-weight: 600;
+  line-height: 1;
+}
+.resume-card .resume-upload-txt.data-v-9449ecd4 {
+  font-size: 26rpx;
+  color: #355ac9;
+  font-weight: 600;
+}
+.resume-card .resume-state.data-v-9449ecd4 {
+  padding: 32rpx 16rpx 8rpx;
+  text-align: center;
+}
+.resume-card .resume-state--empty.data-v-9449ecd4 {
+  padding-top: 24rpx;
+  padding-bottom: 16rpx;
+}
+.resume-card .resume-state-text.data-v-9449ecd4 {
+  font-size: 24rpx;
+  color: #94a3b8;
+}
+.resume-card .resume-list.data-v-9449ecd4 {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+.resume-card .resume-file-card.data-v-9449ecd4 {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20rpx;
+  padding: 22rpx 22rpx 22rpx 20rpx;
+  background: #f8fafc;
+  border-radius: 20rpx;
+  border: 1rpx solid #e8edf5;
+}
+.resume-card .resume-file-icon.data-v-9449ecd4 {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 16rpx;
+  background: linear-gradient(145deg, #355ac9 0%, #4a6fd8 100%);
+  color: #fff;
+  font-size: 20rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: -0.02em;
+}
+.resume-card .resume-file-body.data-v-9449ecd4 {
+  flex: 1;
+  min-width: 0;
+}
+.resume-card .resume-file-name.data-v-9449ecd4 {
+  display: block;
+  font-size: 28rpx;
+  color: #1e293b;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.resume-card .resume-file-meta.data-v-9449ecd4 {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #94a3b8;
+}
+.resume-card .resume-file-actions.data-v-9449ecd4 {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20rpx;
+}
+.resume-card .resume-action-btn.data-v-9449ecd4 {
+  font-size: 24rpx;
+  color: #355ac9;
+  padding: 4rpx 8rpx;
+}
+.resume-card .resume-action-btn.danger.data-v-9449ecd4 {
+  color: #ef4444;
+}

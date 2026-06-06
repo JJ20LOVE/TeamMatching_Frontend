@@ -8,17 +8,20 @@
 
 /* 顶部功能按钮区 */
 .function-buttons.data-v-780fc0ad {
-  display: flex;
-  gap: 15px;
+  /*display: flex;
+  gap: 15px;*/
   margin-bottom: 20px;
 }
 .function-item.data-v-780fc0ad {
-  flex: 1;
-  background-color: #fff;
-  padding: 20px 15px;
-  border-radius: 8px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-  text-align: center;
+    flex: 1;
+    background-color: #fff;
+    padding: 20px 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    margin-top: 30px;
+    width: 80%;
+    margin-left: 20px;
 }
 .function-icon.data-v-780fc0ad {
   width: 48px;

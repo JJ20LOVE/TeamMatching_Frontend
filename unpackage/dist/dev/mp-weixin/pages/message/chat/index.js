@@ -135,11 +135,11 @@ const _sfc_main = {
         b: loading.value
       }, loading.value ? {} : {}, {
         c: scrollTop.value,
-        d: common_vendor.o(loadMoreHistory),
-        e: common_vendor.o(sendMessage),
+        d: common_vendor.o(loadMoreHistory, "3d"),
+        e: common_vendor.o(sendMessage, "05"),
         f: inputContent.value,
-        g: common_vendor.o(($event) => inputContent.value = $event.detail.value),
-        h: common_vendor.o(sendMessage)
+        g: common_vendor.o(($event) => inputContent.value = $event.detail.value, "92"),
+        h: common_vendor.o(sendMessage, "0f")
       });
     };
   }

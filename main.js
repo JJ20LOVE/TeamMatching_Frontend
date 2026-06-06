@@ -4,6 +4,8 @@ import App from './App'
 import moment from 'moment';
 import config from '@/common/config/env.js'
 import api from "@/common/api"
+// ✅ 新增：把request.js移到文件顶部静态导入
+import requestInit from '@/common/http/request.js'
 
 // ======================== Vue2 兼容 ========================
 // #ifndef VUE3
@@ -25,10 +27,10 @@ const app = new Vue({ ...App })
 app.$mount()
 
 // 初始化 uView 请求配置
-require('@/common/http/request.js')(app)
+requestInit(app)
 // #endif
 
-// ======================== Vue3 核心逻辑（重点优化） ========================
+// ======================== Vue3 核心逻辑 ========================
 // #ifdef VUE3
 import { createSSRApp } from 'vue'
 // 修复：Vue3 版本 uView 包名是 uview-plus 而非 uview-ui
@@ -50,15 +52,9 @@ export function createApp() {
   app.config.globalProperties.$config = config;
   app.config.globalProperties.$api = api;
 
+  // 4. ✅ 调用初始化函数（此时app实例已创建完成）
+  requestInit(app)
 
-  // 4. 初始化请求配置（异步加载，避免阻塞应用启动）
-    import('@/common/http/request.js').then(module => {
-        const requestInit = module.default || module
-        requestInit(app)
-      }).catch(err => {
-        console.error('请求配置初始化失败：', err)
-      })
-	
   return { app }
 }
 // #endif

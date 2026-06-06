@@ -67,20 +67,20 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   return common_vendor.e({
     a: common_vendor.t($data.userName),
     b: $data.selectedScore === 1 ? 1 : "",
-    c: common_vendor.o(($event) => $options.selectScore(1)),
+    c: common_vendor.o(($event) => $options.selectScore(1), "7a"),
     d: $data.selectedScore === 2 ? 1 : "",
-    e: common_vendor.o(($event) => $options.selectScore(2)),
+    e: common_vendor.o(($event) => $options.selectScore(2), "54"),
     f: $data.selectedScore === 3 ? 1 : "",
-    g: common_vendor.o(($event) => $options.selectScore(3)),
+    g: common_vendor.o(($event) => $options.selectScore(3), "c4"),
     h: $data.selectedScore === 4 ? 1 : "",
-    i: common_vendor.o(($event) => $options.selectScore(4)),
+    i: common_vendor.o(($event) => $options.selectScore(4), "21"),
     j: $data.selectedScore === 5 ? 1 : "",
-    k: common_vendor.o(($event) => $options.selectScore(5)),
+    k: common_vendor.o(($event) => $options.selectScore(5), "fa"),
     l: $data.feedbackContent,
-    m: common_vendor.o(($event) => $data.feedbackContent = $event.detail.value),
+    m: common_vendor.o(($event) => $data.feedbackContent = $event.detail.value, "1b"),
     n: $data.uploadImages.length < 9
   }, $data.uploadImages.length < 9 ? {
-    o: common_vendor.o((...args) => $options.chooseImage && $options.chooseImage(...args))
+    o: common_vendor.o((...args) => $options.chooseImage && $options.chooseImage(...args), "ee")
   } : {}, {
     p: common_vendor.f($data.uploadImages, (img, index, i0) => {
       return {
@@ -90,8 +90,8 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
       };
     }),
     q: $data.contactInfo,
-    r: common_vendor.o(($event) => $data.contactInfo = $event.detail.value),
-    s: common_vendor.o((...args) => $options.handleSubmit && $options.handleSubmit(...args))
+    r: common_vendor.o(($event) => $data.contactInfo = $event.detail.value, "c7"),
+    s: common_vendor.o((...args) => $options.handleSubmit && $options.handleSubmit(...args), "c5")
   });
 }
 const MiniProgramPage = /* @__PURE__ */ common_vendor._export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-fff60cbe"]]);

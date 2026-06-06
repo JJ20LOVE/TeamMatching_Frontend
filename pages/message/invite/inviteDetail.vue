@@ -6,6 +6,7 @@
         <view class="info-content">
           <text class="inviter-name">{{ inviteInfo.name }}</text>
           <text class="inviter-role">{{ inviteInfo.role || '沟通对象' }}</text>
+		  <text v-if="inviteInfo.contactInfo" class="inviter-contact">我发送的联系方式：{{ inviteInfo.contactInfo }}</text>
         </view>
       </view>
 
@@ -20,6 +21,7 @@
         <text class="desc-label">说明：</text>
         <text class="desc-content">{{ inviteInfo.inviteDesc || "暂无说明" }}</text>
       </view>
+	  
 
       <view class="operate-buttons">
         <button class="accept-btn" @click="goProjectDetail">查看项目详情</button>
@@ -44,7 +46,8 @@ export default {
         projectDesc: '',
         inviteTime: '',
         inviteDesc: '',
-        projectId: null
+        projectId: null,
+		contactInfo: ''
       }
     }
   },
@@ -90,7 +93,8 @@ export default {
           role: item?.role || '申请/邀请相关用户',
           projectName: item?.projectName || item?.name || this.inviteInfo.projectName,
           inviteTime: item?.time || item?.createTime || '',
-          inviteDesc: item?.content || ''
+          inviteDesc: item?.content || '',
+		  contactInfo: item?.contactInfo || ''
         }
       } catch (e) {
         console.warn('解析详情参数失败', e)
@@ -122,18 +126,33 @@ export default {
         uni.hideLoading()
       }
     },
+	/*
     goProjectDetail() {
-      console.log('准备跳转，当前 projectId:', this.projectId)
-
+	  alert("我被点击了！")
+	  this.projectId = this.inviteInfo.id || "";
+	  console.log('当前项目ID：',this.projectId)
       if (!this.projectId) {
         uni.showToast({ title: '缺少项目ID', icon: 'none' })
         return
       }
-
       uni.navigateTo({
-        url: `/pages/projectDetail/index?projectId=${this.projectId}`
+        url: `/pages/projectDetail/index?projectId=${encodeURIComponent(this.projectId)}`
       })
     }
+	*/
+   
+   goProjectDetail() {
+     // ✅ 正确：使用从接口获取的 projectId
+     const targetProjectId = this.projectId || this.inviteInfo.projectId;
+     console.log('当前项目ID：', targetProjectId)
+     if (!targetProjectId) {
+       uni.showToast({ title: '缺少项目ID', icon: 'none' })
+       return
+     }
+     uni.navigateTo({
+       url: `/pages/projectDetail/index?projectId=${encodeURIComponent(targetProjectId)}`
+     })
+   }
   }
 }
 </script>
@@ -285,5 +304,12 @@ export default {
 }
 .accept-btn:active {
   background-color: #002673;
+}
+
+.inviter-contact {
+  font-size: 14px;
+  color: #003399;
+  margin-top: 5px;
+  display: block;
 }
 </style>

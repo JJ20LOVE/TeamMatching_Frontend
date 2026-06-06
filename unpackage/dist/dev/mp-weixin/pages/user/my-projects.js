@@ -7,10 +7,19 @@ const _sfc_main = {
       type: "launched",
       loading: false,
       launchedList: [],
-      joinedList: [],
+      teamCommunicating: [],
+      teamJoined: [],
       draftedList: [],
       isNavigating: false
     };
+  },
+  computed: {
+    teamCommEmpty() {
+      return !this.teamCommunicating.length;
+    },
+    teamJoinedEmpty() {
+      return !this.teamJoined.length;
+    }
   },
   onLoad(options) {
     if (options && options.type) {
@@ -29,7 +38,7 @@ const _sfc_main = {
       if (this.type === "launched")
         title = "我发起的项目";
       else if (this.type === "joined")
-        title = "我加入的项目";
+        title = "申请与团队";
       else if (this.type === "draft")
         title = "草稿箱";
       common_vendor.index.setNavigationBarTitle({ title });
@@ -70,51 +79,82 @@ const _sfc_main = {
           metaLine: this.buildMetaLine(item)
         }));
       } catch (err) {
-        common_vendor.index.__f__("error", "at pages/user/my-projects.vue:139", "获取我发起的项目失败：", err);
+        common_vendor.index.__f__("error", "at pages/user/my-projects.vue:186", "获取我发起的项目失败：", err);
         common_vendor.index.showToast({ title: "获取失败", icon: "none" });
       } finally {
         this.loading = false;
       }
     },
     async fetchJoined() {
+      this.teamCommunicating = [];
+      this.teamJoined = [];
       this.loading = true;
       try {
-        const res = await common_api_index.api.getMyTeams();
+        const res = await common_api_index.api.getMyAppliedProjects();
         const data = (res == null ? void 0 : res.data) || {};
-        const joined = Array.isArray(data.joined) ? data.joined.map((x) => ({
+        this.teamJoined = Array.isArray(data.joined) ? data.joined.map((x) => ({
           projectId: x.projectId,
           title: x.name,
-          status: "passed",
-          statusText: "已加入",
-          belongTrack: x.belongTrack,
-          role: x.role,
-          projectLeader: x.projectLeader
+          statusClass: "passed",
+          statusText: "在队",
+          subLine: this.buildJoinedSubLine(x)
         })) : [];
         const applying = Array.isArray(data.applying) ? data.applying.map((x) => ({
           projectId: x.projectId,
           title: x.name,
-          status: "pending",
-          statusText: "申请中"
+          statusClass: "pending",
+          statusText: this.applyStatusText(x.status),
+          subLine: x.applyTime ? `申请时间 ${this.formatTeamTime(x.applyTime)}` : ""
         })) : [];
         const invited = Array.isArray(data.invited) ? data.invited.map((x) => ({
           projectId: x.projectId,
           title: x.name,
-          status: "pending",
-          statusText: "被邀请"
+          statusClass: "pending",
+          statusText: "待确认邀请",
+          subLine: [x.inviter && `来自 ${x.inviter}`, x.invitationTime && this.formatTeamTime(x.invitationTime)].filter(Boolean).join(" · ")
         })) : [];
-        const rejected = Array.isArray(data.rejected) ? data.rejected.map((x) => ({
-          projectId: x.projectId,
-          title: x.name,
-          status: "rejected",
-          statusText: "已退出/被拒"
-        })) : [];
-        this.joinedList = [...applying, ...invited, ...joined, ...rejected];
+        this.teamCommunicating = [...applying, ...invited];
       } catch (err) {
-        common_vendor.index.__f__("error", "at pages/user/my-projects.vue:185", "获取我加入的项目失败：", err);
+        common_vendor.index.__f__("error", "at pages/user/my-projects.vue:235", "获取我加入的项目失败：", err);
         common_vendor.index.showToast({ title: "获取失败", icon: "none" });
       } finally {
         this.loading = false;
       }
+    },
+    buildJoinedSubLine(x) {
+      const parts = [];
+      if (x.belongTrack)
+        parts.push(x.belongTrack);
+      if (x.role)
+        parts.push(`角色：${x.role}`);
+      if (x.projectLeader)
+        parts.push(`队长 ${x.projectLeader}`);
+      return parts.join(" · ");
+    },
+    formatTeamTime(iso) {
+      if (!iso)
+        return "";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime()))
+        return String(iso);
+      const y = d.getFullYear();
+      const m = `${d.getMonth() + 1}`.padStart(2, "0");
+      const day = `${d.getDate()}`.padStart(2, "0");
+      const hh = `${d.getHours()}`.padStart(2, "0");
+      const mm = `${d.getMinutes()}`.padStart(2, "0");
+      return `${y}-${m}-${day} ${hh}:${mm}`;
+    },
+    /** 申请状态：与后端约定常见值，未知则显示「沟通中」 */
+    applyStatusText(status) {
+      const m = {
+        0: "待审核",
+        1: "沟通中",
+        2: "已通过",
+        3: "已拒绝"
+      };
+      if (m[status] != null)
+        return m[status];
+      return "沟通中";
     },
     loadDraftList() {
       this.draftedList = common_vendor.index.getStorageSync("projectDrafts") || [];
@@ -232,21 +272,50 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
         j: item.projectId || index
       };
     }),
-    d: common_vendor.o((...args) => $options.onCreateProject && $options.onCreateProject(...args))
-  }) : $data.type === "joined" ? {
-    f: common_vendor.f($data.joinedList, (item, index, i0) => {
-      return {
+    d: common_vendor.o((...args) => $options.onCreateProject && $options.onCreateProject(...args), "52")
+  }) : $data.type === "joined" ? common_vendor.e({
+    f: $data.loading
+  }, $data.loading ? {} : {}, {
+    g: !$data.loading
+  }, !$data.loading ? {} : {}, {
+    h: !$data.loading
+  }, !$data.loading ? common_vendor.e({
+    i: $options.teamCommEmpty
+  }, $options.teamCommEmpty ? {} : {}, {
+    j: common_vendor.f($data.teamCommunicating, (item, index, i0) => {
+      return common_vendor.e({
         a: common_vendor.t(item.title),
         b: common_vendor.t(item.statusText),
-        c: item.projectId || index,
-        d: common_vendor.n(`status-${item.status}`),
-        e: common_vendor.o(($event) => $options.onViewJoined(item), item.projectId || index)
-      };
+        c: item.subLine
+      }, item.subLine ? {
+        d: common_vendor.t(item.subLine)
+      } : {}, {
+        e: "c-" + (item.projectId || index),
+        f: common_vendor.n("status-" + item.statusClass),
+        g: common_vendor.o(($event) => $options.onViewJoined(item), "c-" + (item.projectId || index))
+      });
     })
-  } : common_vendor.e({
-    g: $data.draftedList.length === 0
+  }) : {}, {
+    k: !$data.loading
+  }, !$data.loading ? common_vendor.e({
+    l: $options.teamJoinedEmpty
+  }, $options.teamJoinedEmpty ? {} : {}, {
+    m: common_vendor.f($data.teamJoined, (item, index, i0) => {
+      return common_vendor.e({
+        a: common_vendor.t(item.title),
+        b: common_vendor.t(item.statusText),
+        c: item.subLine
+      }, item.subLine ? {
+        d: common_vendor.t(item.subLine)
+      } : {}, {
+        e: "j-" + (item.projectId || index),
+        f: common_vendor.o(($event) => $options.onViewJoined(item), "j-" + (item.projectId || index))
+      });
+    })
+  }) : {}) : common_vendor.e({
+    n: $data.draftedList.length === 0
   }, $data.draftedList.length === 0 ? {} : {
-    h: common_vendor.f($data.draftedList, (item, index, i0) => {
+    o: common_vendor.f($data.draftedList, (item, index, i0) => {
       return {
         a: common_vendor.t(item.title),
         b: common_vendor.o(($event) => $options.onDeleteDraft(item), item.id || index),

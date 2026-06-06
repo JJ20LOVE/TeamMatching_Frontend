@@ -3,5 +3,8 @@
   "navigationBarBackgroundColor": "#ffffff",
   "navigationBarTextStyle": "black",
   "backgroundColor": "#f5f7fb",
-  "usingComponents": {}
+  "usingComponents": {
+    "project-card": "../../components/ProjectCard",
+    "loading": "../../components/Loading"
+  }
 }

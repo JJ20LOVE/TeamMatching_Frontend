@@ -42,7 +42,7 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
     c: common_vendor.t($data.noticeInfo.content),
     d: $data.noticeInfo.hasProject
   }, $data.noticeInfo.hasProject ? {
-    e: common_vendor.o((...args) => $options.goToProject && $options.goToProject(...args))
+    e: common_vendor.o((...args) => $options.goToProject && $options.goToProject(...args), "fe")
   } : {});
 }
 const MiniProgramPage = /* @__PURE__ */ common_vendor._export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-5df9fb36"]]);

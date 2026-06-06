@@ -182,16 +182,16 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
     s: _ctx.sessionFrom,
     t: _ctx.sendMessageImg,
     v: _ctx.showMessageCard,
-    w: common_vendor.o((...args) => $options.getphonenumber && $options.getphonenumber(...args)),
-    x: common_vendor.o((...args) => $options.getuserinfo && $options.getuserinfo(...args)),
-    y: common_vendor.o((...args) => $options.error && $options.error(...args)),
-    z: common_vendor.o((...args) => $options.opensetting && $options.opensetting(...args)),
-    A: common_vendor.o((...args) => $options.launchapp && $options.launchapp(...args)),
-    B: common_vendor.o((...args) => $options.agreeprivacyauthorization && $options.agreeprivacyauthorization(...args)),
+    w: common_vendor.o((...args) => $options.getphonenumber && $options.getphonenumber(...args), "c5"),
+    x: common_vendor.o((...args) => $options.getuserinfo && $options.getuserinfo(...args), "76"),
+    y: common_vendor.o((...args) => $options.error && $options.error(...args), "c5"),
+    z: common_vendor.o((...args) => $options.opensetting && $options.opensetting(...args), "56"),
+    A: common_vendor.o((...args) => $options.launchapp && $options.launchapp(...args), "fa"),
+    B: common_vendor.o((...args) => $options.agreeprivacyauthorization && $options.agreeprivacyauthorization(...args), "f0"),
     C: !_ctx.disabled && !_ctx.loading ? "u-button--active" : "",
     D: common_vendor.s($options.baseColor),
     E: common_vendor.s($options.addStyle(_ctx.customStyle)),
-    F: common_vendor.o((...args) => $options.clickHandler && $options.clickHandler(...args)),
+    F: common_vendor.o((...args) => $options.clickHandler && $options.clickHandler(...args), "71"),
     G: common_vendor.n($options.bemClass)
   });
 }

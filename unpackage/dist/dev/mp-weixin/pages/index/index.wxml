@@ -1,1 +1,1 @@
-<view class="content"><image class="logo" src="{{a}}"></image><view class="text-area"><text class="title">{{b}}</text><u-button wx:if="{{d}}" bindclick="{{c}}" u-i="102a85ae-0" bind:__l="__l" u-p="{{d}}"></u-button></view><view>{{e}}</view></view>
+<view class="content"><image class="logo" src="{{a}}"></image><view class="text-area"><text class="title">{{b}}</text><u-button wx:if="{{d}}" bindclick="{{c}}" u-i="0fae3627-0" bind:__l="__l" u-p="{{d}}"></u-button></view><view>{{e}}</view></view>

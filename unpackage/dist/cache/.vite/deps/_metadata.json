@@ -1,19 +1,19 @@
 {
-  "hash": "83be2afc",
-  "configHash": "57e977d0",
+  "hash": "b495dd1e",
+  "configHash": "c38e38ce",
   "lockfileHash": "db2f1a83",
-  "browserHash": "36c213fa",
+  "browserHash": "b67e0954",
   "optimized": {
     "moment": {
       "src": "../../../../../node_modules/moment/dist/moment.js",
       "file": "moment.js",
-      "fileHash": "e30b737c",
+      "fileHash": "68a93605",
       "needsInterop": false
     },
     "uview-plus": {
       "src": "../../../../../node_modules/uview-plus/index.js",
       "file": "uview-plus.js",
-      "fileHash": "1b8848c5",
+      "fileHash": "d3ecc3cc",
       "needsInterop": false
     }
   },

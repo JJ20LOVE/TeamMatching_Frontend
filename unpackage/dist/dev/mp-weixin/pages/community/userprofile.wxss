@@ -1,7 +1,8 @@
 
+/* 原有样式保持不变... */
 .page.data-v-7e26f787 { background: #f5f7fa; min-height: 100vh; padding: 20rpx; position: relative;
 }
-.scroll.data-v-7e26f787 { padding-bottom: 120rpx;
+.scroll.data-v-7e26f787 { padding-bottom: 160rpx;
 }
 .card.data-v-7e26f787 { background: #fff; border-radius: 24rpx; padding: 30rpx; margin-bottom: 20rpx;
 }
@@ -21,5 +22,282 @@
 }
 .text.data-v-7e26f787 { font-size: 28rpx; color: #333; line-height: 1.6;
 }
-.resume-btn.data-v-7e26f787 { position: fixed; bottom: 60rpx; right: 30rpx; background: #007aff; color: #fff; padding: 16rpx 28rpx; border-radius: 40rpx; font-size: 26rpx; z-index: 10;
+
+/* 底部按钮区域 */
+.action-bar.data-v-7e26f787 {
+  position: fixed;
+  bottom: 40rpx;
+  right: 30rpx;
+  display: flex;
+  gap: 20rpx;
+  z-index: 10;
+}
+.resume-btn.data-v-7e26f787 {
+  background: #fff;
+  color: #007aff;
+  padding: 16rpx 28rpx;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  border: 1rpx solid #007aff;
+}
+.invite-btn.data-v-7e26f787 {
+  background: #007aff;
+  color: #fff;
+  padding: 16rpx 28rpx;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 122, 255, 0.3);
+}
+
+/* 邀请浮窗样式 */
+.modal-mask.data-v-7e26f787 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.invite-modal.data-v-7e26f787 {
+  background-color: #fff;
+  border-radius: 20rpx;
+  width: 85vw;
+  max-height: 80vh;
+  overflow-y: auto;
+  animation: modalSlideIn-7e26f787 0.3s ease-out forwards;
+}
+@keyframes modalSlideIn-7e26f787 {
+from { transform: scale(0.8); opacity: 0;
+}
+to { transform: scale(1); opacity: 1;
+}
+}
+.modal-header.data-v-7e26f787 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  border-bottom: 1rpx solid #eee;
+}
+.title.data-v-7e26f787 {
+  font-size: 34rpx;
+  font-weight: bold;
+}
+.close.data-v-7e26f787 {
+  font-size: 36rpx;
+  color: #999;
+  padding: 10rpx;
+}
+.modal-body.data-v-7e26f787 {
+  padding: 30rpx;
+}
+.form-group.data-v-7e26f787 {
+  margin-bottom: 25rpx;
+}
+.label.data-v-7e26f787 {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+.required.data-v-7e26f787 {
+  color: #ff5a5f;
+}
+.input.data-v-7e26f787 {
+  width: 100%;
+  height: 70rpx;
+  border: 1rpx solid #ddd;
+  border-radius: 10rpx;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+  font-size: 28rpx;
+}
+.textarea.data-v-7e26f787 {
+  width: 100%;
+  height: 150rpx;
+  border: 1rpx solid #ddd;
+  border-radius: 10rpx;
+  padding: 20rpx;
+  box-sizing: border-box;
+  font-size: 28rpx;
+  line-height: 1.5;
+}
+.modal-footer.data-v-7e26f787 {
+  display: flex;
+  border-top: 1rpx solid #eee;
+}
+.btn.data-v-7e26f787 {
+  flex: 1;
+  text-align: center;
+  padding: 30rpx 0;
+  font-size: 32rpx;
+}
+.cancel.data-v-7e26f787 {
+  color: #666;
+  border-right: 1rpx solid #eee;
+}
+.confirm.data-v-7e26f787 {
+  color: #007aff;
+  font-weight: bold;
+}
+
+/* 自定义下拉选择器样式 */
+.select-wrapper.data-v-7e26f787 {
+  position: relative;
+  width: 100%;
+}
+.select-display.data-v-7e26f787 {
+  width: 100%;
+  min-height: 70rpx; /* 改为最小高度，以适应多标签 */
+  border: 1rpx solid #ddd;
+  border-radius: 10rpx;
+  padding: 10rpx 20rpx;
+  box-sizing: border-box;
+  font-size: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  background-color: #fff;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+.placeholder.data-v-7e26f787 {
+  color: #999;
+  flex: 1;
+}
+.selected-tags.data-v-7e26f787 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  flex: 1;
+}
+.selected-tag.data-v-7e26f787 {
+  background: #e6f2ff;
+  color: #007aff;
+  padding: 4rpx 10rpx;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+}
+.selected-tag.custom.data-v-7e26f787 {
+  background: #fff3cd;
+  color: #856404;
+  border: 1rpx solid #ffeaa7;
+}
+.remove-icon.data-v-7e26f787 {
+  font-size: 20rpx;
+  color: #999;
+  cursor: pointer;
+  padding: 2rpx;
+}
+.arrow.data-v-7e26f787 {
+  transition: transform 0.3s;
+  font-size: 24rpx;
+  color: #999;
+  flex-shrink: 0;
+}
+.arrow.up.data-v-7e26f787 {
+  transform: rotate(180deg);
+}
+.dropdown-list.data-v-7e26f787 {
+  position: absolute;
+  top: calc(100% + 5rpx);
+  left: 0;
+  right: 0;
+  background-color: #fff;
+  border: 1rpx solid #ddd;
+  border-radius: 10rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  z-index: 1001;
+  max-height: 300rpx;
+  overflow: hidden;
+}
+.dropdown-item.data-v-7e26f787 {
+  padding: 20rpx;
+  font-size: 28rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.dropdown-item.manual-input-item.data-v-7e26f787 {
+  color: #007aff;
+  font-style: italic;
+}
+.dropdown-item.data-v-7e26f787:last-child {
+  border-bottom: none;
+}
+.dropdown-item.data-v-7e26f787:hover {
+  background-color: #f5f7fa;
+}
+.dropdown-item.selected.data-v-7e26f787 {
+  background-color: #e6f2ff;
+  color: #007aff;
+}
+.divider-line.data-v-7e26f787 {
+  height: 1rpx;
+  background-color: #eee;
+  margin: 5rpx 0;
+}
+.item-text.data-v-7e26f787 {
+  flex: 1;
+}
+.checkmark.data-v-7e26f787 {
+  color: #007aff;
+  font-weight: bold;
+  margin-left: 10rpx;
+}
+
+/* 联系方式输入框样式 */
+.contact-input-wrapper.data-v-7e26f787 {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+.quick-fill-btn.data-v-7e26f787 {
+  background-color: #007aff;
+  color: white;
+  padding: 10rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  white-space: nowrap;
+}
+
+
+/* 新增：统计行样式 */
+.stats-row.data-v-7e26f787 {
+  display: flex;
+  align-items: center;
+  margin-top: 10rpx;
+  gap: 10rpx;
+}
+.stat-item.data-v-7e26f787 {
+  font-size: 24rpx;
+  color: #999;
+}
+.stat-divider.data-v-7e26f787 {
+  font-size: 24rpx;
+  color: #ddd;
+}
+
+/* 新增：高亮文本样式 */
+.highlight.data-v-7e26f787 {
+  color: #007aff;
+  font-weight: 500;
+}
+
+/* 新增：链接样式 */
+.link.data-v-7e26f787 {
+  color: #007aff;
+  font-size: 28rpx;
+  text-decoration: underline;
+  word-break: break-all;
 }

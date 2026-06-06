@@ -1,9 +1,8 @@
 "use strict";
-Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
 const common_vendor = require("../vendor.js");
 const common_config_env = require("../config/env.js");
 const common_http_authRedirect = require("./authRedirect.js");
-const request = (vm) => {
+const requestInit = (vm) => {
   common_vendor.index.$u.http.setConfig((config) => {
     config.baseURL = common_config_env.local.baseUrl;
     config.custom = {
@@ -82,5 +81,5 @@ const request = (vm) => {
     return Promise.reject(response);
   });
 };
-exports.default = request;
+exports.requestInit = requestInit;
 //# sourceMappingURL=../../../.sourcemap/mp-weixin/common/http/request.js.map

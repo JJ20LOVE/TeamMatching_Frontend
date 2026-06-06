@@ -1,9 +1,12 @@
 <template>
   <view class="notice-page">
+    <!-- 新增：空状态显示 -->
+    <view v-if="!noticeList.length" class="empty-box">
+      <text class="empty-text">暂无新通知</text>
+    </view>
 
-
-    <!-- 通知列表 -->
-    <view class="notice-list">
+    <!-- 通知列表（添加v-else，只有有数据时才显示） -->
+    <view v-else class="notice-list">
       <!-- 单条通知 -->
       <view 
         class="notice-item" 
@@ -38,26 +41,7 @@
 export default {
   data() {
     return {
-      noticeList: [
-        {
-          id: 1,
-          title: "项目审核通知",
-          time: "今天 09:15",
-          content: "你提交的「AI图像识别」项目已审核通过，可正常招募队员",
-          status: "已读",
-          statusClass: "status-read",
-          isNew: false
-        },
-        {
-          id: 2,
-          title: "系统公告",
-          time: "昨天 14:00",
-          content: "本周日将关闭项目报名通道，请及时完成项目提交",
-          status: "未读",
-          statusClass: "status-unread",
-          isNew: true
-        }
-      ]
+      noticeList: []
     };
   },
   methods: {
@@ -106,6 +90,16 @@ export default {
 }
 .empty {
   width: 18px;
+}
+
+/* 新增：空状态样式（和邀请页100%统一） */
+.empty-box {
+  padding: 120px 24px;
+  text-align: center;
+}
+.empty-text {
+  font-size: 14px;
+  color: #999;
 }
 
 /* 通知列表（和邀请列表样式一致） */

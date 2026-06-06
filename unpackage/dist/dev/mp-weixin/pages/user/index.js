@@ -1,6 +1,7 @@
 "use strict";
 const common_vendor = require("../../common/vendor.js");
 const common_api_index = require("../../common/api/index.js");
+const common_http_authRedirect = require("../../common/http/authRedirect.js");
 const UserInfo = () => "../../components/user/UserInfo.js";
 const SkillTags = () => "../../components/user/SkillTags.js";
 const _sfc_main = {
@@ -10,16 +11,14 @@ const _sfc_main = {
   },
   data() {
     return {
+      // 不用写死「演示用户」：未登录/会话失效时应为空，避免被误认为 mock
       userInfo: {
-        name: "王小明",
-        grade: "25级",
-        college: "软件工程学院"
+        name: "",
+        grade: "",
+        college: "",
+        avatarUrl: ""
       },
-      skills: [
-        { name: "Python", exp: "做过数据分析项目" },
-        { name: "Vue.js", exp: "开发过校园小程序" },
-        { name: "Rust", exp: "学习操作系统" }
-      ],
+      skills: [],
       showSkillModal: false,
       skillForm: {
         stack: "",
@@ -30,23 +29,44 @@ const _sfc_main = {
   async onShow() {
     var _a;
     const token = common_vendor.index.getStorageSync("access-token");
-    if (!token)
+    if (!token) {
+      this.applyGuestState();
       return;
+    }
+    const cached = common_vendor.index.getStorageSync("userInfo");
+    if (cached && typeof cached === "object") {
+      this.applyProfileToView(cached);
+    }
     try {
       const res = await common_api_index.api.getUserProfile();
       if (res == null ? void 0 : res.data) {
         common_vendor.index.setStorageSync("userInfo", res.data);
-        this.userInfo = {
-          name: res.data.nickname || res.data.username || "未命名用户",
-          grade: res.data.grade || "",
-          college: res.data.major || "",
-          avatarUrl: ((_a = res.data.avatarFile) == null ? void 0 : _a.fileUrl) || ""
-        };
+        this.applyProfileToView(res.data);
       }
     } catch (e) {
+      common_vendor.index.__f__("error", "at pages/user/index.vue:204", "个人中心拉取用户信息失败", e);
+      this.applyGuestState();
+      if (common_http_authRedirect.shouldTriggerReloginFromError(e)) {
+        common_http_authRedirect.scheduleRelogin({ url: "/user/profile" }, (e == null ? void 0 : e.message) || ((_a = e == null ? void 0 : e.data) == null ? void 0 : _a.message));
+      }
     }
   },
   methods: {
+    applyGuestState() {
+      this.userInfo = { name: "", grade: "", college: "", avatarUrl: "" };
+      this.skills = [];
+    },
+    applyProfileToView(data) {
+      var _a;
+      if (!data)
+        return;
+      this.userInfo = {
+        name: data.nickname || data.username || "未命名用户",
+        grade: data.grade || "",
+        college: data.major || "",
+        avatarUrl: ((_a = data.avatarFile) == null ? void 0 : _a.fileUrl) || ""
+      };
+    },
     onUploadAvatar() {
       const token = common_vendor.index.getStorageSync("access-token");
       if (!token) {
@@ -59,7 +79,7 @@ const _sfc_main = {
         sizeType: ["compressed"],
         sourceType: ["album", "camera"],
         success: async (chooseRes) => {
-          var _a, _b, _c;
+          var _a, _b;
           const filePath = (_a = chooseRes == null ? void 0 : chooseRes.tempFilePaths) == null ? void 0 : _a[0];
           if (!filePath)
             return;
@@ -75,20 +95,17 @@ const _sfc_main = {
             const res = await common_api_index.api.getUserProfile();
             if (res == null ? void 0 : res.data) {
               common_vendor.index.setStorageSync("userInfo", res.data);
-              this.userInfo = {
-                ...this.userInfo,
-                name: res.data.nickname || res.data.username || this.userInfo.name,
-                grade: res.data.grade || this.userInfo.grade,
-                college: res.data.major || this.userInfo.college,
-                avatarUrl: ((_b = res.data.avatarFile) == null ? void 0 : _b.fileUrl) || file.fileUrl || this.userInfo.avatarUrl
-              };
+              this.applyProfileToView(res.data);
+              if (file.fileUrl && !this.userInfo.avatarUrl) {
+                this.userInfo = { ...this.userInfo, avatarUrl: file.fileUrl };
+              }
             } else {
               this.userInfo = { ...this.userInfo, avatarUrl: file.fileUrl || this.userInfo.avatarUrl };
             }
             common_vendor.index.showToast({ title: "头像已更新", icon: "success" });
           } catch (e) {
-            common_vendor.index.__f__("error", "at pages/user/index.vue:219", "上传头像失败：", e);
-            common_vendor.index.showToast({ title: ((_c = e == null ? void 0 : e.data) == null ? void 0 : _c.message) || (e == null ? void 0 : e.message) || "上传失败", icon: "none" });
+            common_vendor.index.__f__("error", "at pages/user/index.vue:266", "上传头像失败：", e);
+            common_vendor.index.showToast({ title: ((_b = e == null ? void 0 : e.data) == null ? void 0 : _b.message) || (e == null ? void 0 : e.message) || "上传失败", icon: "none" });
           } finally {
             common_vendor.index.hideLoading();
           }
@@ -138,6 +155,22 @@ const _sfc_main = {
         url: `/pages/user/my-projects?type=${type}`
       });
     },
+    goMyFavorites() {
+      common_vendor.index.navigateTo({
+        url: "/pages/user/my-favorites"
+      });
+    },
+    goMyResume() {
+      const token = common_vendor.index.getStorageSync("access-token");
+      if (!token) {
+        common_vendor.index.showToast({ title: "请先登录", icon: "none" });
+        setTimeout(() => common_vendor.index.navigateTo({ url: "/pages/login/login" }), 300);
+        return;
+      }
+      common_vendor.index.navigateTo({
+        url: "/pages/user/resume"
+      });
+    },
     goSettings() {
       common_vendor.index.navigateTo({
         url: "/pages/settings/settings"
@@ -178,37 +211,40 @@ if (!Array) {
 }
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   return common_vendor.e({
-    a: common_vendor.o($options.onUploadAvatar),
-    b: common_vendor.o($options.goProfile),
-    c: common_vendor.o($options.openAuthInfo),
+    a: common_vendor.o($options.onUploadAvatar, "1c"),
+    b: common_vendor.o($options.goProfile, "42"),
+    c: common_vendor.o($options.openAuthInfo, "a2"),
     d: common_vendor.p({
       ["user-info"]: $data.userInfo
     }),
-    e: common_vendor.o(($event) => $options.goMyProjects("launched")),
-    f: common_vendor.o(($event) => $options.goMyProjects("joined")),
-    g: common_vendor.o(($event) => $options.goMyProjects("draft")),
-    h: common_vendor.o($options.openSkillModal),
-    i: common_vendor.o($options.onViewSkill),
-    j: common_vendor.o($options.onDeleteSkill),
-    k: common_vendor.p({
+    e: common_vendor.o(($event) => $options.goMyProjects("launched"), "b5"),
+    f: common_vendor.o(($event) => $options.goMyProjects("joined"), "30"),
+    g: common_vendor.o(($event) => $options.goMyProjects("draft"), "ba"),
+    h: common_vendor.o((...args) => $options.goMyFavorites && $options.goMyFavorites(...args), "ac"),
+    i: common_vendor.o((...args) => $options.goMyResume && $options.goMyResume(...args), "fe"),
+    j: common_vendor.o($options.openSkillModal, "90"),
+    k: common_vendor.o($options.onViewSkill, "b6"),
+    l: common_vendor.o($options.onDeleteSkill, "02"),
+    m: common_vendor.p({
+      title: "技能标签",
       skills: $data.skills
     }),
-    l: common_vendor.o((...args) => $options.goUserInfo && $options.goUserInfo(...args)),
-    m: common_vendor.o((...args) => $options.goAuth && $options.goAuth(...args)),
-    n: common_vendor.o((...args) => $options.goSettings && $options.goSettings(...args)),
-    o: common_vendor.o((...args) => $options.goFeedback && $options.goFeedback(...args)),
-    p: $data.showSkillModal
+    n: common_vendor.o((...args) => $options.goUserInfo && $options.goUserInfo(...args), "4f"),
+    o: common_vendor.o((...args) => $options.goAuth && $options.goAuth(...args), "e5"),
+    p: common_vendor.o((...args) => $options.goSettings && $options.goSettings(...args), "33"),
+    q: common_vendor.o((...args) => $options.goFeedback && $options.goFeedback(...args), "3b"),
+    r: $data.showSkillModal
   }, $data.showSkillModal ? {
-    q: common_vendor.o((...args) => $options.closeSkillModal && $options.closeSkillModal(...args)),
-    r: $data.skillForm.stack,
-    s: common_vendor.o(($event) => $data.skillForm.stack = $event.detail.value),
-    t: $data.skillForm.experience,
-    v: common_vendor.o(($event) => $data.skillForm.experience = $event.detail.value),
-    w: common_vendor.o((...args) => $options.closeSkillModal && $options.closeSkillModal(...args)),
-    x: common_vendor.o((...args) => $options.confirmAddSkill && $options.confirmAddSkill(...args)),
-    y: common_vendor.o(() => {
-    }),
-    z: common_vendor.o((...args) => $options.closeSkillModal && $options.closeSkillModal(...args))
+    s: common_vendor.o((...args) => $options.closeSkillModal && $options.closeSkillModal(...args), "a1"),
+    t: $data.skillForm.stack,
+    v: common_vendor.o(($event) => $data.skillForm.stack = $event.detail.value, "76"),
+    w: $data.skillForm.experience,
+    x: common_vendor.o(($event) => $data.skillForm.experience = $event.detail.value, "12"),
+    y: common_vendor.o((...args) => $options.closeSkillModal && $options.closeSkillModal(...args), "d3"),
+    z: common_vendor.o((...args) => $options.confirmAddSkill && $options.confirmAddSkill(...args), "57"),
+    A: common_vendor.o(() => {
+    }, "91"),
+    B: common_vendor.o((...args) => $options.closeSkillModal && $options.closeSkillModal(...args), "ae")
   } : {});
 }
 const MiniProgramPage = /* @__PURE__ */ common_vendor._export_sfc(_sfc_main, [["render", _sfc_render]]);

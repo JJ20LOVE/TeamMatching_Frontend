@@ -1,5 +1,6 @@
 {
   "navigationBarTitleText": "项目广场",
+  "onReachBottomDistance": 120,
   "usingComponents": {
     "project-card": "../../components/ProjectCard",
     "loading": "../../components/Loading"

@@ -37,41 +37,11 @@ const _sfc_main = {
     }
   }
 };
-if (!Array) {
-  const _component_Avatar = common_vendor.resolveComponent("Avatar");
-  _component_Avatar();
-}
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return common_vendor.e({
-    a: $data.inviteCount > 0
-  }, $data.inviteCount > 0 ? {
-    b: common_vendor.t($data.inviteCount)
-  } : {}, {
-    c: common_vendor.o((...args) => $options.goToInviteList && $options.goToInviteList(...args)),
-    d: common_vendor.o((...args) => $options.goToNoticeList && $options.goToNoticeList(...args)),
-    e: common_vendor.f($data.messageList, (item, index, i0) => {
-      return common_vendor.e({
-        a: "780fc0ad-0-" + i0,
-        b: common_vendor.p({
-          src: item.avatar,
-          size: "48"
-        }),
-        c: common_vendor.t(item.name),
-        d: item.tag
-      }, item.tag ? {
-        e: common_vendor.t(item.tag)
-      } : {}, {
-        f: common_vendor.t(item.time),
-        g: common_vendor.t(item.content),
-        h: item.isNew
-      }, item.isNew ? {
-        i: common_vendor.t(item.badgeCount || 1)
-      } : {}, {
-        j: index,
-        k: common_vendor.o(($event) => $options.goToChat(item), index)
-      });
-    })
-  });
+  return {
+    a: common_vendor.o((...args) => $options.goToInviteList && $options.goToInviteList(...args), "0f"),
+    b: common_vendor.o((...args) => $options.goToNoticeList && $options.goToNoticeList(...args), "6e")
+  };
 }
 const MiniProgramPage = /* @__PURE__ */ common_vendor._export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-780fc0ad"]]);
 wx.createPage(MiniProgramPage);

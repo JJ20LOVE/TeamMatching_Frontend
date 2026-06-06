@@ -221,29 +221,29 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   }, $data.avatarUrl ? {
     b: $data.avatarUrl
   } : {}, {
-    c: common_vendor.o((...args) => $options.onUploadAvatar && $options.onUploadAvatar(...args)),
+    c: common_vendor.o((...args) => $options.onUploadAvatar && $options.onUploadAvatar(...args), "4c"),
     d: $data.form.nickname,
-    e: common_vendor.o(($event) => $data.form.nickname = $event.detail.value),
+    e: common_vendor.o(($event) => $data.form.nickname = $event.detail.value, "87"),
     f: common_vendor.t(((_a = $data.genderOptions[$options.genderIndex]) == null ? void 0 : _a.label) || "请选择"),
     g: $data.genderOptions,
     h: $options.genderIndex,
-    i: common_vendor.o((...args) => $options.onGenderChange && $options.onGenderChange(...args)),
+    i: common_vendor.o((...args) => $options.onGenderChange && $options.onGenderChange(...args), "93"),
     j: common_vendor.t($data.form.birthday || "请选择日期"),
     k: $data.form.birthday,
-    l: common_vendor.o((...args) => $options.onBirthdayChange && $options.onBirthdayChange(...args)),
+    l: common_vendor.o((...args) => $options.onBirthdayChange && $options.onBirthdayChange(...args), "fb"),
     m: $data.form.grade,
-    n: common_vendor.o(($event) => $data.form.grade = $event.detail.value),
+    n: common_vendor.o(($event) => $data.form.grade = $event.detail.value, "22"),
     o: $data.form.major,
-    p: common_vendor.o(($event) => $data.form.major = $event.detail.value),
+    p: common_vendor.o(($event) => $data.form.major = $event.detail.value, "0e"),
     q: $data.form.techStack,
-    r: common_vendor.o(($event) => $data.form.techStack = $event.detail.value),
-    s: common_vendor.o((...args) => $options.onUploadResume && $options.onUploadResume(...args)),
+    r: common_vendor.o(($event) => $data.form.techStack = $event.detail.value, "a3"),
+    s: common_vendor.o((...args) => $options.onUploadResume && $options.onUploadResume(...args), "2b"),
     t: common_vendor.t($data.form.resumeFileName || "未上传"),
     v: $data.form.personalIntro,
-    w: common_vendor.o(($event) => $data.form.personalIntro = $event.detail.value),
+    w: common_vendor.o(($event) => $data.form.personalIntro = $event.detail.value, "ec"),
     x: $data.form.awardExperience,
-    y: common_vendor.o(($event) => $data.form.awardExperience = $event.detail.value),
-    z: common_vendor.o((...args) => $options.onSave && $options.onSave(...args))
+    y: common_vendor.o(($event) => $data.form.awardExperience = $event.detail.value, "71"),
+    z: common_vendor.o((...args) => $options.onSave && $options.onSave(...args), "3e")
   });
 }
 const MiniProgramPage = /* @__PURE__ */ common_vendor._export_sfc(_sfc_main, [["render", _sfc_render]]);
